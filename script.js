@@ -148,6 +148,7 @@ for (let i = 0; i < numberOfCircles()+1; i++) {
     .attr("y2",timeLineHeight)
     .attr("stroke", "grey")
     .attr("stroke-width", 2)
+    .style("opacity","30%")
     ;
 
   timeline.append("text")
