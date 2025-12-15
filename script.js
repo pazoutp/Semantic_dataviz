@@ -83,15 +83,21 @@ var timeLineHeight= Math.round(windowHeight*(0.9));
 
 
 var startPoint = 300;
-var endPoint = windowWidth;
+var endPoint = windowWidth -50;
 
 function pixelsPerYear(){
-  var pixelsPerYear = (gap*(circleCount-1))/((lastPoint() - firstPoint()));
+  var pixelsPerYear = (endPoint-startPoint)/((lastPoint() - firstPoint()));
   return pixelsPerYear;
 }
 console.log("pixelsperyear")
 console.log("gap*circlecount -1", gap * (circleCount - 1));
 console.log(pixelsPerYear());
+
+function segmentLength(){
+  var timeLineLength = (endPoint-startPoint);
+  var segmentLength = timeLineLength / numberOfCircles();
+  return segmentLength;
+}
 
 function calculateStarterPoint(){
   /*var mid = windowWidth/2;
@@ -104,9 +110,8 @@ function calculateStarterPoint(){
     var position = mid - Math.floor(n/2)*gap;
     return position;
   }*/
-  var timeLineLength = (endPoint-startPoint);
-  var segmentLength = timeLineLength / numberOfCircles();
-  var firstCirclePoint = startPoint + (segmentLength/2)
+  
+  var firstCirclePoint = startPoint + (segmentLength()/2)
   return firstCirclePoint;
 }
 
@@ -120,16 +125,37 @@ svg.append("line")
     .attr("stroke-width", 2)
     ;
 
-for (let i = 0; i < circleCount; i++) {
+for (let i = 0; i < numberOfCircles(); i++) {
   const timeline =d3.select("svg")
     .append("g");
 
   timeline.append("circle")
     .attr ("id", "mycircle")
-    .attr("cx", calculateStarterPoint(gap,circleCount)+i * gap)
+    .attr("cx", calculateStarterPoint()+(i * segmentLength()))
     .attr("cy", timeLineHeight)
     .attr("r", 15)
     .attr("fill", "steelblue");
+}
+
+for (let i = 0; i < numberOfCircles()+1; i++) {
+  const timeline =d3.select("svg")
+    .append("g");
+
+  timeline.append("line")
+    .attr("x1", startPoint + i* segmentLength())
+    .attr("y1", 0)
+    .attr("x2", startPoint + i* segmentLength())
+    .attr("y2",timeLineHeight)
+    .attr("stroke", "grey")
+    .attr("stroke-width", 2)
+    ;
+
+  timeline.append("text")
+    .text(firstPoint()+ i*(getYearDif()/numberOfCircles()) )
+    .attr("x", startPoint + i* segmentLength())
+    .attr("y",timeLineHeight + 20)
+    .attr("fill", "black")
+    .attr("text-anchor","middle")
 }
 
 let counter = 0;
@@ -143,7 +169,7 @@ var circle = svg.selectAll(".data-circle")
     circle.append("circle")
         
         .attr("cx",function(d){
-          var point = calculateStarterPoint(gap,circleCount)+(d.start - firstPoint())*pixelsPerYear();
+          var point = startPoint+((d.start - firstPoint())*pixelsPerYear());
           return point;
         })
         .attr("cy", d=>getRandomInt(50,(timeLineHeight - 30)))
@@ -160,7 +186,7 @@ var circle = svg.selectAll(".data-circle")
         .style("user-select", "none")
 
         .attr("x",function(d){
-          var point = calculateStarterPoint(gap,circleCount)+(d.start - firstPoint())*pixelsPerYear();
+          var point = startPoint+((d.start - firstPoint())*pixelsPerYear());
           return point;
         }).
         attr("y", function(d) {
