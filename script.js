@@ -39,8 +39,18 @@ function getMinYear(){
 return currentMin;
 }
 
+function getFirstDecade(){
+  var firstDecade=Math.floor(getMinYear()/(10))*(10);
+return firstDecade;
+}
+
+function getLastDecade(){
+  var lastDecade=Math.ceil(getMaxYear()/(10))*(10);
+return lastDecade;
+}
+
 function getYearDif(){
-  var difference=lastPoint()-firstPoint();
+  var difference=getLastDecade()-getFirstDecade();
   return difference;
 }
 
@@ -57,12 +67,16 @@ return currentMax;
 }
 
 function firstPoint(){
-var firstPoint=Math.floor(getMinYear()/10)*10;
+const n= digitCount(getYearDif());
+var firstPoint=Math.floor(getMinYear()/(10 ** n))*(10**n);
 return firstPoint;
 }
+console.log(firstPoint());
+console.log(lastPoint());
 
 function lastPoint(){
-var lastPoint=Math.ceil(getMaxYear()/10)*10;
+const n= digitCount(getYearDif());
+var lastPoint=Math.ceil(getMaxYear()/(10 ** n))*(10**n);
 return lastPoint;
 }
 
@@ -152,7 +166,7 @@ for (let i = 0; i < numberOfCircles()+1; i++) {
     ;
 
   timeline.append("text")
-    .text(firstPoint()+ i*(getYearDif()/numberOfCircles()) )
+    .text(firstPoint()+ i*((lastPoint()-firstPoint())/numberOfCircles()) )
     .attr("x", startPoint + i* segmentLength())
     .attr("y",timeLineHeight + 20)
     .attr("fill", "black")
@@ -260,5 +274,7 @@ console.log("year dif",getYearDif());
 console.log("function test",numberOfCircles());
 console.log("max",lastPoint());
 console.log("min",firstPoint());
+console.log("first decade",getFirstDecade());
+console.log("last decade",getLastDecade());
 
 
