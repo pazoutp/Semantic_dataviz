@@ -1,0 +1,237 @@
+import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+
+// load the data
+const request = new Request("./data.jsonld");
+const response = await fetch(request);
+const jsonFile = await response.json();
+
+const data=jsonFile["@graph"];
+console.log(data);
+console.log(typeof(data[0].name))
+
+const windowHeight=window.innerHeight;
+const windowWidth=window.innerWidth;
+
+const map = {
+  "ITU-T":"red",
+  "JCT-VC":"blue",
+  "ICO/IEC MPEG":"green",
+  "TEST":"purple",
+
+}
+
+
+
+function getRandomInt(min, max) {
+  min = Math.ceil(min);
+  max = Math.floor(max);
+  var randomInt =Math.floor(Math.random() * (max - min + 1)) + min;
+  return randomInt;
+}
+
+function getMinYear(){
+  var currentMin=3000;
+  for (let i = 0; i < Object.keys(data).length ; i++) {
+  if(data[i].start<currentMin){
+      currentMin = data[i].start;
+  }
+}
+return currentMin;
+}
+
+function getYearDif(){
+  var difference=lastPoint()-firstPoint();
+  return difference;
+}
+
+console.log("difference",getYearDif());
+
+function getMaxYear(){
+  var currentMax=0;
+  for (let i = 0; i < Object.keys(data).length ; i++) {
+  if(data[i].end>currentMax){
+      currentMax = data[i].end;
+  }
+}
+return currentMax;
+}
+
+function firstPoint(){
+var firstPoint=Math.floor(getMinYear()/10)*10;
+return firstPoint;
+}
+
+function lastPoint(){
+var lastPoint=Math.ceil(getMaxYear()/10)*10;
+return lastPoint;
+}
+
+
+var svg= d3.select("svg")
+.attr("width",windowWidth)
+.attr("height",windowHeight);
+
+svg.append("rect")
+.attr("width","100%")
+.attr("height","100%")
+.attr("fill","#e3e9e1ff");
+
+   
+var circleCount = numberOfCircles();
+var gap = 125;
+var timeLineHeight= Math.round(windowHeight*(0.9));
+
+
+var startPoint = 300;
+var endPoint = windowWidth;
+
+function pixelsPerYear(){
+  var pixelsPerYear = (gap*(circleCount-1))/((lastPoint() - firstPoint()));
+  return pixelsPerYear;
+}
+console.log("pixelsperyear")
+console.log("gap*circlecount -1", gap * (circleCount - 1));
+console.log(pixelsPerYear());
+
+function calculateStarterPoint(){
+  /*var mid = windowWidth/2;
+  if(n % 2 == 0){
+    var position= (mid) - ((((n/2)-1)*gap) + (gap/2));
+    return position
+  }
+
+  if(n % 2 == 1){
+    var position = mid - Math.floor(n/2)*gap;
+    return position;
+  }*/
+  var timeLineLength = (endPoint-startPoint);
+  var segmentLength = timeLineLength / numberOfCircles();
+  var firstCirclePoint = startPoint + (segmentLength/2)
+  return firstCirclePoint;
+}
+
+
+svg.append("line")
+    .attr("x1", startPoint)
+    .attr("y1", timeLineHeight)
+    .attr("x2", endPoint)
+    .attr("y2",timeLineHeight)
+    .attr("stroke", "black")
+    .attr("stroke-width", 2)
+    ;
+
+for (let i = 0; i < circleCount; i++) {
+  const timeline =d3.select("svg")
+    .append("g");
+
+  timeline.append("circle")
+    .attr ("id", "mycircle")
+    .attr("cx", calculateStarterPoint(gap,circleCount)+i * gap)
+    .attr("cy", timeLineHeight)
+    .attr("r", 15)
+    .attr("fill", "steelblue");
+}
+
+let counter = 0;
+var circle = svg.selectAll(".data-circle")
+    .data(data)
+    .enter()
+    .append("g")
+    .attr("class","data-circle")
+    .attr("id",() => `gr${++counter}`);
+
+    circle.append("circle")
+        
+        .attr("cx",function(d){
+          var point = calculateStarterPoint(gap,circleCount)+(d.start - firstPoint())*pixelsPerYear();
+          return point;
+        })
+        .attr("cy", d=>getRandomInt(50,(timeLineHeight - 30)))
+        .attr("r",30)
+        .attr("fill", d => map[d.org])
+        .attr("opacity",0.5) ;
+
+    circle.append("text")
+       /*.text(function(d) {
+        return d3.select(this.parentNode).attr("id");
+        })*/
+
+        .text(d => d.name)
+        .style("user-select", "none")
+
+        .attr("x",function(d){
+          var point = calculateStarterPoint(gap,circleCount)+(d.start - firstPoint())*pixelsPerYear();
+          return point;
+        }).
+        attr("y", function(d) {
+          return d3.select(this.parentNode).select("circle").attr("cy");
+          })
+        
+        .attr("fill", "black")
+        .attr("text-anchor","middle")
+   ;
+
+let startX = 0, startY = 0;
+let activeG = null;
+let currentX = 50, currentY = 50;
+
+function getTranslate(g) {
+  const t = g.getAttribute("transform") || "translate(0 0)";
+  const match = t.match(/translate\(([-\d.]+)[ ,]([-\d.]+)\)/);
+  return match
+    ? { x: +match[1], y: +match[2] }
+    : { x: 0, y: 0 };
+}
+
+
+document.addEventListener("mousedown", (e) => {
+  activeG = e.target.closest("g.data-circle");
+  if (!activeG) return;
+  const pos = getTranslate(activeG);
+  currentX = pos.x;
+  currentY = pos.y;
+  startY = e.clientY;
+  document.addEventListener("mousemove", mouseMove);
+  document.addEventListener("mouseup", mouseUp);
+});
+
+function mouseMove(e) {
+  if (!activeG) return;
+
+  const dy = e.clientY - startY;  
+  startY = e.clientY;
+  currentY += dy;
+    activeG.setAttribute(
+    "transform",
+    `translate(${currentX} ${currentY})`
+  );
+}
+
+function mouseUp() {
+  document.removeEventListener("mousemove", mouseMove);
+  document.removeEventListener("mouseup", mouseUp);
+  activeG = null;
+}
+
+
+//calculates amoung of digits -1 to do divide by the correct amoung of 0 for further rounding up
+function digitCount(number){
+  var digitCount = number.toString().length;
+  return digitCount - 1;
+}
+
+
+
+function numberOfCircles(){
+  var numberCircles = Math.ceil(getYearDif()/(10 ** digitCount(getYearDif())))
+  return numberCircles;
+}
+
+console.log("to the power",10 ** digitCount(getYearDif()));
+console.log("digitCouunt",digitCount(getYearDif()));
+console.log("year dif",getYearDif());
+console.log("function test",numberOfCircles());
+console.log("max",lastPoint());
+console.log("min",firstPoint());
+
+

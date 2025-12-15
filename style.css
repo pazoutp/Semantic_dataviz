@@ -1,0 +1,18 @@
+#mycircle:hover{
+    stroke:darkblue;
+}
+
+.data-circle{
+    cursor:pointer;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+svg {
+  display: block;   /* removes baseline gap */
+}
+
