@@ -1,10 +1,12 @@
 #mycircle:hover{
-    stroke:darkblue;
+    stroke:darkblue !important;
 }
 
 .data-circle{
     cursor:pointer;
 }
+
+
 
 html, body {
   margin: 0;
