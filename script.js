@@ -98,17 +98,17 @@ var gap = 125;
 var timeLineHeight= Math.round(windowHeight*(0.9));
 
 
-var startPoint = 300;
-var endPoint = windowWidth -50;
+var startPoint = 300; //the pixel the timeline starts on
+var endPoint = windowWidth -50; //the pixel the timeline starts on
 
-function pixelsPerYear(){
+function pixelsPerYear(){   //calculates the how many pixels represent each year according to the size of the datasets
   var pixelsPerYear = (endPoint-startPoint)/((lastPoint() - firstPoint()));
   return pixelsPerYear;
 }
 console.log("gap*circlecount -1", gap * (circleCount - 1));
 console.log("pixelsperyear",pixelsPerYear());
 
-function segmentLength(){
+function segmentLength(){   //calculates how many pixels each segment has (decade, century,...)
   var timeLineLength = (endPoint-startPoint);
   var segmentLength = timeLineLength / numberOfCircles();
   return segmentLength;
@@ -145,12 +145,12 @@ for (let i = 0; i < numberOfCircles(); i++) {
     .append("g");
 
   timeline.append("circle")
-    .attr ("id", "mycircle")
     .attr("class","selection")
     .attr("cx", calculateStarterPoint()+(i * segmentLength()))
     .attr("cy", timeLineHeight)
     .attr("r", 15)
-    .attr("fill", "steelblue");
+    .attr("fill", "steelblue")
+    .attr("data-time-section",i);
 }
 
 for (let i = 0; i < numberOfCircles()+1; i++) {
@@ -329,6 +329,25 @@ console.log("max",lastPoint());
 console.log("min",firstPoint());
 console.log("first decade",getFirstDecade());
 console.log("last decade",getLastDecade());
+
+
+document.addEventListener("click", (e) => {
+  const g = e.target.closest("circle.selection");
+  if (!g) return;
+  if(selection){
+    console.log("mooooooooooooo",g.dataset.timeSection)
+    if(g.dataset.timeSection==0){
+      console.log("first")
+    }
+    else if(g.dataset.timeSection==numberOfCircles()-1){
+      console.log("last")
+    }
+    else{
+      console.log("between")
+    }
+  }
+  
+});
 
 //test
 
