@@ -21,6 +21,23 @@ const map = {
 }
 
 var selection = false;
+var circleCount = numberOfCircles();
+var gap = 125;
+var timeLineHeight= Math.round(windowHeight*(0.9));
+var startPoint = 300; //the pixel the timeline starts on
+var endPoint = windowWidth -50; //the pixel the timeline starts on
+
+/*
+-------------------------
+-------------------------
+-------------------------
+-------------------------
+Functions Calculations
+-------------------------
+-------------------------
+-------------------------
+-------------------------
+*/
 
 function getRandomInt(min, max) {
   min = Math.ceil(min);
@@ -68,38 +85,19 @@ return currentMax;
 }
 
 function firstPoint(){
-const n= digitCount(getYearDif());
-var firstPoint=Math.floor(getMinYear()/(10 ** n))*(10**n);
+  const n= digitCount(getYearDif());
+  var firstPoint=Math.floor(getMinYear()/(10 ** n))*(10**n);
 return firstPoint;
 }
 console.log(firstPoint());
 console.log(lastPoint());
 
 function lastPoint(){
-const n= digitCount(getYearDif());
-var lastPoint=Math.ceil(getMaxYear()/(10 ** n))*(10**n);
-return lastPoint;
+  const n= digitCount(getYearDif());
+  var lastPoint=Math.ceil(getMaxYear()/(10 ** n))*(10**n);
+  return lastPoint;
 }
 
-
-var svg= d3.select("svg")
-.attr("width",windowWidth)
-.attr("height",windowHeight);
-
-svg.append("rect")
-.attr("id","background")
-.attr("width","100%")
-.attr("height","100%")
-.attr("fill","#e3e9e1ff");
-
-   
-var circleCount = numberOfCircles();
-var gap = 125;
-var timeLineHeight= Math.round(windowHeight*(0.9));
-
-
-var startPoint = 300; //the pixel the timeline starts on
-var endPoint = windowWidth -50; //the pixel the timeline starts on
 
 function pixelsPerYear(){   //calculates the how many pixels represent each year according to the size of the datasets
   var pixelsPerYear = (endPoint-startPoint)/((lastPoint() - firstPoint()));
@@ -130,6 +128,41 @@ function calculateStarterPoint(){
   return firstCirclePoint;
 }
 
+
+//calculates amoung of digits -1 to do divide by the correct amoung of 0 for further rounding up
+function digitCount(number){
+  var digitCount = number.toString().length;
+  return digitCount - 1;
+}
+
+
+
+function numberOfCircles(){
+  var numberCircles = Math.ceil((lastPoint()-firstPoint())/(10 ** digitCount(lastPoint()-firstPoint())))
+  return numberCircles;
+}
+
+/*
+-------------------------
+-------------------------
+-------------------------
+-------------------------
+D3 DRAW SVG
+-------------------------
+-------------------------
+-------------------------
+-------------------------
+*/
+
+var svg= d3.select("svg")
+.attr("width",windowWidth)
+.attr("height",windowHeight);
+
+svg.append("rect")
+.attr("id","background")
+.attr("width","100%")
+.attr("height","100%")
+.attr("fill","#e3e9e1ff");
 
 svg.append("line")
     .attr("x1", startPoint)
@@ -243,6 +276,19 @@ var circle = svg.selectAll(".data-circle")
         .attr("text-anchor","middle")
    ;
 
+
+
+/*
+-------------------------
+-------------------------
+-------------------------
+-------------------------
+EVENT LISTENERS
+-------------------------
+-------------------------
+-------------------------
+-------------------------
+*/
 let startX = 0, startY = 0;
 let activeG = null;
 let currentX = 50, currentY = 50;
@@ -285,20 +331,6 @@ function mouseUp() {
   document.removeEventListener("mousemove", mouseMove);
   document.removeEventListener("mouseup", mouseUp);
   activeG = null;
-}
-
-
-//calculates amoung of digits -1 to do divide by the correct amoung of 0 for further rounding up
-function digitCount(number){
-  var digitCount = number.toString().length;
-  return digitCount - 1;
-}
-
-
-
-function numberOfCircles(){
-  var numberCircles = Math.ceil((lastPoint()-firstPoint())/(10 ** digitCount(lastPoint()-firstPoint())))
-  return numberCircles;
 }
 
 document.addEventListener("keydown", (event) => {
