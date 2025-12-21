@@ -1,0 +1,129 @@
+import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt } from './functions.js';
+
+const map = {
+  "ITU-T":"red",
+  "JCT-VC":"blue",
+  "ICO/IEC MPEG":"green",
+  "TEST":"purple",
+
+}
+
+function timeLine(startWidth,endWidth,startHeight,endHeight,data,svg){
+  svg.append("line")
+    .attr("x1", startWidth)
+    .attr("y1", endHeight)
+    .attr("x2", endWidth)
+    .attr("y2",endHeight)
+    .attr("stroke", "black")
+    .attr("stroke-width", 2)
+    ;
+
+for (let i = 0; i < numberOfCircles(data); i++) {
+  const timeline =d3.select("svg")
+    .append("g");
+
+  timeline.append("circle")
+    .attr("class","selection")
+    .attr("cx", calculateStarterPoint(startWidth,endWidth,data)+(i * segmentLength(startWidth,endWidth,data)))
+    .attr("cy", endHeight)
+    .attr("r", 15)
+    .attr("fill", "steelblue")
+    .attr("data-time-section",i);
+}
+
+for (let i = 0; i < numberOfCircles(data)+1; i++) {
+  const timeline =d3.select("svg")
+    .append("g");
+
+  timeline.append("line")
+    .attr("x1", startWidth + i* segmentLength(startWidth,endWidth,data))
+    .attr("y1", startHeight)
+    .attr("x2", startWidth + i* segmentLength(startWidth,endWidth,data))
+    .attr("y2",endHeight)
+    .attr("stroke", "grey")
+    .attr("stroke-width", 2)
+    .style("opacity","30%")
+    ;
+
+  timeline.append("text")
+    .text(firstPoint(data)+ i*((lastPoint(data)-firstPoint(data))/numberOfCircles(data)) )
+    .attr("x", startWidth + i* segmentLength(startWidth,endWidth,data))
+    .attr("y",endHeight + 20)
+    .attr("fill", "black")
+    .attr("text-anchor","middle")
+}
+}
+
+function drawData(startWidth,endWidth,endHeight,data,svg){
+  let counter = 0;
+var circle = svg.selectAll(".data-circle")
+    .data(data)
+    .enter()
+    .append("g")
+    .attr("class","data-circle")
+    .attr("id",() => `gr${++counter}`);
+
+        circle.append("ellipse")
+        .attr("cx",function(d){
+          var point = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
+          return point;
+        })
+        .attr("cy", d=>getRandomInt(50,(endHeight - 30)))
+        .attr("rx", function(d){
+          var centerpoint = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
+          var edgepoint =   startWidth+(((d.start)-firstPoint(data))*pixelsPerYear(startWidth,endWidth,data))
+          return centerpoint - edgepoint;
+        })
+        .attr("ry",30)
+        .attr("fill", d => map[d.org])
+        .attr("opacity",0.3) ;
+
+    circle.append("circle")
+        
+        .attr("cx",function(d){
+          var point = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
+          return point;
+        })
+        .attr("cy", function(d) {
+          return d3.select(this.parentNode).select("ellipse").attr("cy");
+          })
+        .attr("r",function(d) {
+          if (d3.select(this.parentNode).select("ellipse").attr("rx") <30){
+              return d3.select(this.parentNode).select("ellipse").attr("rx")
+          }
+          else
+            return 30;
+          })
+        .attr("fill", d => map[d.org])
+        .attr("opacity",0.5) ;
+
+
+
+    circle.append("text")
+       /*.text(function(d) {
+        return d3.select(this.parentNode).attr("id");
+        })*/
+
+        .text(d => d.name)
+        /*.text(function(d){
+          var point = (((d.start+d.end)/2) );
+          return point;
+        })*/
+        .style("user-select", "none")
+
+        .attr("x",function(d){
+          var point = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
+          return point;
+        }).
+        attr("y", function(d) {
+          return d3.select(this.parentNode).select("circle").attr("cy");
+          })
+        
+        .attr("fill", "black")
+        .attr("text-anchor","middle")
+   ;
+
+}
+
+export{drawData,timeLine};
