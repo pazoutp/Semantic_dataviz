@@ -24,8 +24,10 @@ var selection = false;
 var circleCount = numberOfCircles();
 var gap = 125;
 var timeLineHeight= Math.round(windowHeight*(0.9));
+var timeLineHeightStart=0;
 var startPoint = 300; //the pixel the timeline starts on
 var endPoint = windowWidth -50; //the pixel the timeline starts on
+
 
 /*
 -------------------------
@@ -164,11 +166,15 @@ svg.append("rect")
 .attr("height","100%")
 .attr("fill","#e3e9e1ff");
 
-svg.append("line")
-    .attr("x1", startPoint)
-    .attr("y1", timeLineHeight)
-    .attr("x2", endPoint)
-    .attr("y2",timeLineHeight)
+timeLine(startPoint,endPoint,timeLineHeightStart,timeLineHeight);
+drawData(startPoint,timeLineHeight);
+
+function timeLine(startWidth,endWidth,startHeight,endHeight){
+  svg.append("line")
+    .attr("x1", startWidth)
+    .attr("y1", endHeight)
+    .attr("x2", endWidth)
+    .attr("y2",endHeight)
     .attr("stroke", "black")
     .attr("stroke-width", 2)
     ;
@@ -180,7 +186,7 @@ for (let i = 0; i < numberOfCircles(); i++) {
   timeline.append("circle")
     .attr("class","selection")
     .attr("cx", calculateStarterPoint()+(i * segmentLength()))
-    .attr("cy", timeLineHeight)
+    .attr("cy", endHeight)
     .attr("r", 15)
     .attr("fill", "steelblue")
     .attr("data-time-section",i);
@@ -191,10 +197,10 @@ for (let i = 0; i < numberOfCircles()+1; i++) {
     .append("g");
 
   timeline.append("line")
-    .attr("x1", startPoint + i* segmentLength())
-    .attr("y1", 0)
-    .attr("x2", startPoint + i* segmentLength())
-    .attr("y2",timeLineHeight)
+    .attr("x1", startWidth + i* segmentLength())
+    .attr("y1", startHeight)
+    .attr("x2", startWidth + i* segmentLength())
+    .attr("y2",endHeight)
     .attr("stroke", "grey")
     .attr("stroke-width", 2)
     .style("opacity","30%")
@@ -202,13 +208,15 @@ for (let i = 0; i < numberOfCircles()+1; i++) {
 
   timeline.append("text")
     .text(firstPoint()+ i*((lastPoint()-firstPoint())/numberOfCircles()) )
-    .attr("x", startPoint + i* segmentLength())
-    .attr("y",timeLineHeight + 20)
+    .attr("x", startWidth + i* segmentLength())
+    .attr("y",endHeight + 20)
     .attr("fill", "black")
     .attr("text-anchor","middle")
 }
+}
 
-let counter = 0;
+function drawData(startWidth,endHeight){
+  let counter = 0;
 var circle = svg.selectAll(".data-circle")
     .data(data)
     .enter()
@@ -218,13 +226,13 @@ var circle = svg.selectAll(".data-circle")
 
         circle.append("ellipse")
         .attr("cx",function(d){
-          var point = startPoint+((((d.start+d.end)/2) - firstPoint())*pixelsPerYear());
+          var point = startWidth+((((d.start+d.end)/2) - firstPoint())*pixelsPerYear());
           return point;
         })
-        .attr("cy", d=>getRandomInt(50,(timeLineHeight - 30)))
+        .attr("cy", d=>getRandomInt(50,(endHeight - 30)))
         .attr("rx", function(d){
-          var centerpoint = startPoint+((((d.start+d.end)/2) - firstPoint())*pixelsPerYear());
-          var edgepoint =   startPoint+(((d.start)-firstPoint())*pixelsPerYear())
+          var centerpoint = startWidth+((((d.start+d.end)/2) - firstPoint())*pixelsPerYear());
+          var edgepoint =   startWidth+(((d.start)-firstPoint())*pixelsPerYear())
           return centerpoint - edgepoint;
         })
         .attr("ry",30)
@@ -234,7 +242,7 @@ var circle = svg.selectAll(".data-circle")
     circle.append("circle")
         
         .attr("cx",function(d){
-          var point = startPoint+((((d.start+d.end)/2) - firstPoint())*pixelsPerYear());
+          var point = startWidth+((((d.start+d.end)/2) - firstPoint())*pixelsPerYear());
           return point;
         })
         .attr("cy", function(d) {
@@ -275,6 +283,8 @@ var circle = svg.selectAll(".data-circle")
         .attr("fill", "black")
         .attr("text-anchor","middle")
    ;
+
+}
 
 
 
@@ -380,6 +390,7 @@ document.addEventListener("click", (e) => {
   }
   
 });
+
 
 //test
 
