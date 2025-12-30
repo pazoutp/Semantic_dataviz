@@ -17,8 +17,8 @@ return currentMin;
 }
 
 function getYearDif(data){
-  //var difference=getLastDecade()-getFirstDecade();
-  var difference=getMaxYear(data)-getMinYear(data)
+  var difference=getLastDecade(data)-getFirstDecade(data);
+ // var difference=getMaxYear(data)-getMinYear(data)
   return difference;
 }
 
@@ -32,17 +32,42 @@ function getMaxYear(data){
 return currentMax;
 }
 
+
+function getFirstDecade(data){
+  var decade = Math.floor((getMinYear(data)/10))*10;
+  return decade;
+}
+
+function getLastDecade(data){
+  var decade = Math.ceil((getMaxYear(data)/10))*10;
+  return decade;
+
+}
+
 function firstPoint(data){
   const n= digitCount(getYearDif(data));
-  var firstPoint=Math.floor(getMinYear(data)/(10 ** n))*(10**n);
-return firstPoint;
+  const calculation = Math.floor(getFirstDecade(data)/(10**(n-1)))*(10**(n-1))
+  if (getYearDif(data) % (10**n) ==0 ){
+    return calculation
+  }
+  else{
+
+  
+  var firstPoint=Math.floor(getFirstDecade(data)/(10 ** n))*(10**n);
+  
+return firstPoint}
 }
 
 
 function lastPoint(data){
   const n= digitCount(getYearDif(data));
-  var lastPoint=Math.ceil(getMaxYear(data)/(10 ** n))*(10**n);
-  return lastPoint;
+  const calculation = Math.ceil(getLastDecade(data)/(10**(n-1)))*(10**(n-1))
+  if (getYearDif(data) % (10**n) ==0 ){
+    return calculation
+  }
+  else{
+  var lastPoint=Math.ceil(getLastDecade(data)/(10 ** n))*(10**n);
+  return lastPoint;}
 }
 
 
@@ -84,9 +109,127 @@ function digitCount(number){
 
 
 function numberOfCircles(data){
-  var numberCircles = Math.ceil((lastPoint(data)-firstPoint(data))/(10 ** digitCount(lastPoint(data)-firstPoint(data))))
-  return numberCircles;
+  var exponent = digitCount(lastPoint(data)-firstPoint(data))
+  var numberCircles = Math.ceil((lastPoint(data)-firstPoint(data))/(10 ** exponent ))
+  if((getYearDif(data)) % (10** exponent)==0 ) {
+    let result = Math.ceil((lastPoint(data)-firstPoint(data))/(10**(exponent-1)))
+    
+    return result
+    
+  }
+  else {
+    return numberCircles
+  }
+  
 }
 
 
-export { segmentLength,calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt};
+
+
+
+//function for calculating the end point for the zoom
+function selectionEnd(data,n){
+ var start = firstPoint(data)
+ 
+ var end = (((lastPoint(data)-start) /numberOfCircles(data))*(n+1))+start
+ return end;
+}
+
+function selectionStart(data,n){
+  let start = firstPoint(data)
+  let startSelection = start + (((lastPoint(data)-start) /numberOfCircles(data))* n)
+  return startSelection
+}
+
+function segmentCount(start,end){
+  var segments = Math.ceil((end-start)/(10 ** digitCount(end-start)))
+  return segments;
+
+}
+
+function selectionPointArray(selectionStart,selectionEnd,data){
+    let selectionPointArray=[]
+    selectionPointArray[0]=firstPoint(data)
+    let increment = (selectionEnd-selectionStart)/10
+    if(firstPoint(data)==selectionStart){
+      //first segment
+      let sum = selectionStart
+      let i = 1
+      while (sum != selectionEnd){
+        sum = sum + increment
+        selectionPointArray[i]=sum
+        i++
+      }
+      selectionPointArray[i]=lastPoint(data)
+      return selectionPointArray
+    }
+    else if (lastPoint(data)==selectionEnd){
+      //last segment
+      let sum = selectionStart
+      selectionPointArray[1]=selectionStart
+      let i = 2
+      while (sum != selectionEnd){
+        sum = sum + increment
+        selectionPointArray[i]=sum
+        i++
+      }
+      return selectionPointArray
+    }
+    else{
+      //between
+      let sum = selectionStart
+      selectionPointArray[1]=selectionStart
+      let i = 2
+      while (sum != selectionEnd){
+        sum = sum + increment
+        selectionPointArray[i]=sum
+        i++
+      }
+      selectionPointArray[i]=lastPoint(data)
+      return selectionPointArray
+    }
+};
+
+
+function pixelSelection(startWidth,endWidth,data,year,n,circleAmount){
+  let segmentLengthSelection = (endWidth - startWidth)/circleAmount
+  let StartSelection = selectionStart(data,n)
+  let endSelection = selectionEnd(data,n)
+  let firstYear = firstPoint(data)
+  let lastYear = lastPoint(data)
+  if (year <StartSelection ){
+    let pixelsPerYear = segmentLengthSelection / (StartSelection - firstYear)
+    let point = startWidth + (year - firstYear)*pixelsPerYear
+   return point 
+  }
+  else if ((year>= StartSelection) && (year <= endSelection )){
+    let pixelsPerYear = (10* segmentLengthSelection) /(endSelection - StartSelection)
+    if(StartSelection == firstYear){
+      
+      let point = startWidth+ (year - StartSelection)*pixelsPerYear
+      return point
+    }
+    else {
+      let point = startWidth+segmentLengthSelection+ (year - StartSelection)*pixelsPerYear
+      return point
+    }
+   
+    
+
+  }
+   else {
+      if (endSelection == lastYear){
+        let pixelsPerYear = (10* segmentLengthSelection) /(endSelection - StartSelection)
+        let point = startWidth+segmentLengthSelection+ (year - StartSelection)*pixelsPerYear
+        return point
+      }
+      else{
+        let pixelsPerYear = segmentLengthSelection / (lastYear - endSelection)
+        let point = startWidth + (segmentLengthSelection*11) + (lastYear-endSelection)*pixelsPerYear
+        return point
+      }
+    }
+
+}
+
+export { segmentLength,calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,segmentCount,getYearDif,getFirstDecade,getLastDecade,digitCount,selectionPointArray,pixelSelection};
