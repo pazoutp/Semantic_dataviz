@@ -1,6 +1,6 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,selectionPointArray,segmentCount,getYearDif, getFirstDecade, getLastDecade, digitCount } from './functions.js';
-import {drawData,timeLine,selectionTimeline, selectionDrawData} from './draw.js';
+import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,selectionPointArray,segmentCount,getYearDif, getFirstDecade, getLastDecade, digitCount,searchByName } from './functions.js';
+import {drawData,timeLine,selectionTimeline, selectionDrawData,openWindow} from './draw.js';
 
 // load the data
 const request = new Request("./data.jsonld");
@@ -190,8 +190,21 @@ document.addEventListener("click", (e) => {
       selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,svg,12,n)
     }
   }
+
+  
   
 });
+
+document.addEventListener("dblclick", (e) => {
+  const g = e.target.closest("g.data-circle");
+  if (!g) return;
+  
+  openWindow(svg,g,timelineData);
+  console.log(searchByName(g.querySelector("text").textContent,timelineData))
+//g.querySelector("text")
+}
+
+)
 
 
 //test

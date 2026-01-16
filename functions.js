@@ -192,9 +192,11 @@ function selectionPointArray(selectionStart,selectionEnd,data){
 
 
 function pixelSelection(startWidth,endWidth,data,year,n,circleAmount){
+  console.log(year)
   let segmentLengthSelection = (endWidth - startWidth)/circleAmount
   let StartSelection = selectionStart(data,n)
   let endSelection = selectionEnd(data,n)
+  console.log(endSelection)
   let firstYear = firstPoint(data)
   let lastYear = lastPoint(data)
   if (year <StartSelection ){
@@ -207,10 +209,12 @@ function pixelSelection(startWidth,endWidth,data,year,n,circleAmount){
     if(StartSelection == firstYear){
       
       let point = startWidth+ (year - StartSelection)*pixelsPerYear
+      
       return point
     }
     else {
       let point = startWidth+segmentLengthSelection+ (year - StartSelection)*pixelsPerYear
+    
       return point
     }
    
@@ -221,15 +225,30 @@ function pixelSelection(startWidth,endWidth,data,year,n,circleAmount){
       if (endSelection == lastYear){
         let pixelsPerYear = (10* segmentLengthSelection) /(endSelection - StartSelection)
         let point = startWidth+segmentLengthSelection+ (year - StartSelection)*pixelsPerYear
+       
         return point
       }
       else{
         let pixelsPerYear = segmentLengthSelection / (lastYear - endSelection)
-        let point = startWidth + (segmentLengthSelection*11) + (lastYear-endSelection)*pixelsPerYear
+        let point = startWidth + (segmentLengthSelection*12) + (year-lastYear)*pixelsPerYear
+        console.log(startWidth)
+        console.log(segmentLengthSelection)
+        console.log(point)
         return point
       }
     }
 
 }
 
-export { segmentLength,calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,segmentCount,getYearDif,getFirstDecade,getLastDecade,digitCount,selectionPointArray,pixelSelection};
+function searchByName(name,data){
+  console.log("keys",Object.keys(data).length)
+  for( let i=0; i<Object.keys(data).length;i++){
+    if (data[i].name == name){
+      console.log(data[i].name)
+      return data[i]
+    }
+  }
+
+}
+
+export { segmentLength,calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,segmentCount,getYearDif,getFirstDecade,getLastDecade,digitCount,selectionPointArray,pixelSelection,searchByName};

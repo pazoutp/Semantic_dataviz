@@ -1,5 +1,5 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionPointArray,selectionStart,selectionEnd,pixelSelection } from './functions.js';
+import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionPointArray,selectionStart,selectionEnd,pixelSelection,searchByName } from './functions.js';
 
 const map = {
   "ITU-T":"red",
@@ -244,6 +244,45 @@ var circle = svg.selectAll(".data-circle")
 }
 
 
+function openWindow(svg,g,data){
+  const boxWidth = 350;
+  const boxHeight = 250;
+  const textEl = g.querySelector("text");
+  const objectInfo= searchByName(textEl.textContent,data)
+  let circleCenterX = g.querySelector("circle").getAttribute("cx");
+  let circleCenterY = g.querySelector("circle").getAttribute("cy");
+  let circleR = g.querySelector("circle").getAttribute("r")
+  const skr = d3.select(".data-circle")
+  const infoWindow = svg.append("foreignObject")
+  .style("overflow-y", "auto")
+  .attr("x", circleCenterX - boxWidth/2)
+  .attr("y", circleCenterY - boxHeight - circleR -20)
+  .attr("class","infoBox")
+  .attr("width", boxWidth)
+  .attr("height", boxHeight);
+  
+  const div =infoWindow.append("xhtml:div")
+  .style("width", "100%")
+  .style("height", "100%")
+  .style("position", "static")
+  .style("margin", "0")  
+  .style("background", "#f0f0f0")
+  .style("border", "1px solid #ccc")
+  .style("padding", "8px")
+  .style("overflow-wrap", "anywhere")
+  .style("word-break", "break-word")
+  .style("overflow-y", "auto")
+
+  for (let i=1;i<Object.keys(objectInfo).length;i++){
+    div.append("p").text(Object.keys(objectInfo)[i]+": "+objectInfo[Object.keys(objectInfo)[i]]);
+  }
+
+  div.append("button")
+    .text("close")
+    .on("click", () => infoWindow.remove());
+
+}
 
 
-export{drawData,timeLine,selectionTimeline,selectionDrawData};
+
+export{drawData,timeLine,selectionTimeline,selectionDrawData,openWindow};
