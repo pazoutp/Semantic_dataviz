@@ -1,4 +1,5 @@
 
+
 function getRandomInt(min, max) {
   min = Math.ceil(min);
   max = Math.floor(max);
@@ -110,16 +111,19 @@ function digitCount(number){
 
 function numberOfCircles(data){
   var exponent = digitCount(lastPoint(data)-firstPoint(data))
+  console.log("number of circles -------------------------------------")
+  console.log("exponent",exponent)
   var numberCircles = Math.ceil((lastPoint(data)-firstPoint(data))/(10 ** exponent ))
-  if((getYearDif(data)) % (10** exponent)==0 ) {
+  /*if(((getYearDif(data)) % (10** exponent)==0) ) {
     let result = Math.ceil((lastPoint(data)-firstPoint(data))/(10**(exponent-1)))
-    
+    console.log("result 1",result)
     return result
     
   }
-  else {
+  else {*/
+    console.log("result 2",numberCircles)
     return numberCircles
-  }
+  //}
   
 }
 
@@ -138,6 +142,7 @@ function selectionEnd(data,n){
 function selectionStart(data,n){
   let start = firstPoint(data)
   let startSelection = start + (((lastPoint(data)-start) /numberOfCircles(data))* n)
+  console.log("pindourek")
   return startSelection
 }
 
@@ -230,7 +235,7 @@ function pixelSelection(startWidth,endWidth,data,year,n,circleAmount){
       }
       else{
         let pixelsPerYear = segmentLengthSelection / (lastYear - endSelection)
-        let point = startWidth + (segmentLengthSelection*12) + (year-lastYear)*pixelsPerYear
+        let point = startWidth + (segmentLengthSelection*circleAmount) + (year-lastYear)*pixelsPerYear
         console.log(startWidth)
         console.log(segmentLengthSelection)
         console.log(point)

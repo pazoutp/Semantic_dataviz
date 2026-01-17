@@ -20,7 +20,8 @@ let timeLineHeight= Math.round(windowHeight*(0.9));
 let timeLineHeightStart=0;
 let startPoint = 300; //the pixel the timeline starts on
 let endPoint = windowWidth -50; //the pixel the timeline starts on
-let filter ={}
+let previusSelectionStart=0;
+let previusSelectionEnd=0;
 
 console.log("first point",firstPoint(timelineData))
 console.log("lastpoint",lastPoint(timelineData))
@@ -145,26 +146,23 @@ document.addEventListener("click", (e) => {
     var n =parseInt(g.dataset.timeSection);
     console.log("mooooooooooooo",n)
     if(n==0){
-      console.log("first")
-      console.log(calculateStarterPoint(startPoint,endPoint,timelineData));
-      console.log("start",selectionStart(timelineData,n))
-      console.log("end",selectionEnd(timelineData,n))
-      console.log("segment count",segmentCount(firstPoint(timelineData),selectionEnd(timelineData,n)))
-      console.log("selection point array", selectionPointArray(selectionStart(timelineData,n),selectionEnd(timelineData,n),timelineData))
+ 
       d3.select("#screen").remove();
       d3.select("svg")
-      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,svg,11,n)
-      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,svg,11,n)
+      const screen = svg.append("g")
+      .attr("id", "screen");
+
+      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n)
+      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n)
     }
     else if(n==numberOfCircles(timelineData)-1){
-      console.log("last")
-      console.log("start",selectionStart(timelineData,n))
-      console.log("end",selectionEnd(timelineData,n))
-      console.log("selection point array", selectionPointArray(selectionStart(timelineData,n),selectionEnd(timelineData,n),timelineData))
+     
       d3.select("#screen").remove();
       d3.select("svg")
-      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,svg,11,n)
-      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,svg,11,n)
+      const screen = svg.append("g")
+      .attr("id", "screen");
+      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n)
+      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n)
       
 
 //code to pop previous saved svg/html dom
@@ -180,14 +178,13 @@ document.addEventListener("click", (e) => {
 */
     }
     else{
-      console.log("between")
-      console.log("start",selectionStart(timelineData,n))
-      console.log("end",selectionEnd(timelineData,n))
-      console.log("selection point array", selectionPointArray(selectionStart(timelineData,n),selectionEnd(timelineData,n),timelineData))
       d3.select("#screen").remove();
       d3.select("svg")
-      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,svg,12,n)
-      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,svg,12,n)
+      const screen = svg.append("g")
+      .attr("id", "screen");
+      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,12,n)
+      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,12,n)
+      previusSelectionStart=selectionStart
     }
   }
 

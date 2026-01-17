@@ -6,6 +6,7 @@ const map = {
   "JCT-VC":"blue",
   "ICO/IEC MPEG":"green",
   "TEST":"purple",
+  "{}":"orange",
 
 }
 
@@ -64,7 +65,10 @@ var circle = svg.selectAll(".data-circle")
     .attr("class","data-circle")
     .attr("id",() => `gr${++counter}`);
 
-        circle.append("ellipse")
+    circle.each(function(d) {
+      const g = d3.select(this);
+      if (Object.keys(d).includes("end")) {
+        g.append("ellipse")
         .attr("cx",function(d){
           var point = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
           return point;
@@ -79,7 +83,7 @@ var circle = svg.selectAll(".data-circle")
         .attr("fill", d => map[d.org])
         .attr("opacity",0.3) ;
 
-    circle.append("circle")
+    g.append("circle")
         
         .attr("cx",function(d){
           var point = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
@@ -100,7 +104,7 @@ var circle = svg.selectAll(".data-circle")
 
 
 
-    circle.append("text")
+    g.append("text")
        /*.text(function(d) {
         return d3.select(this.parentNode).attr("id");
         })*/
@@ -122,8 +126,51 @@ var circle = svg.selectAll(".data-circle")
         
         .attr("fill", "black")
         .attr("text-anchor","middle")
-   ;
+   ;}
 
+   else{
+    g.append("circle")
+        .style("stroke",d => map[d.org])
+        .style("stroke-width",3)
+        .attr("cx",function(d){
+          var point = startWidth+((d.start - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
+          return point;
+        })
+        .attr("cy", d=>getRandomInt(50,(endHeight - 30)))
+        .attr("r",30)
+        .attr("fill", d => map[d.org])
+        .attr("fill-opacity",0.5) ;
+
+
+
+    g.append("text")
+       /*.text(function(d) {
+        return d3.select(this.parentNode).attr("id");
+        })*/
+
+        .text(d => d.name)
+        /*.text(function(d){
+          var point = (((d.start+d.end)/2) );
+          return point;
+        })*/
+        .style("user-select", "none")
+
+        .attr("x",function(d){
+          var point = startWidth+((d.start - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
+          return point;
+        }).
+        attr("y", function(d) {
+          return d3.select(this.parentNode).select("circle").attr("cy");
+          })
+        
+        .attr("fill", "black")
+        .attr("text-anchor","middle")
+   ;
+    
+
+   }
+  }
+        )
 }
 
 

@@ -2,11 +2,15 @@
   "@context": {
     "@vocab": "/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "timespan": {
+    "@type": "xsd:boolean"
+  },
     "name": "name",
     "start": "start",
     "end": "end",
     "org": "org",
     "description":"description"
+    
   },
   "@graph": [
     {
@@ -15,7 +19,8 @@
       "start": 1984,
       "end": 1987,
       "org": "ITU-T",
-      "description":"Wikitext je označení pro odlehčené značkovací jazyky, ve kterých jsou psány stránky systémů typu wiki, tedy například Wikipedie používající software MediaWiki. Jejich společným smyslem je nabídnout možnost přehledně a snadno editovat zdrojový text, který je pak softwarem převáděn do souběžně existující HTML podoby určené pro čtenáře. Obvyklá je v tomto případě tvorba stylem WYSIWYM, ovšem některý software nabízí i editaci v režimu WYSIWYG, například MediaWiki pomocí svého Vizuálního editoru.Syntaxe wikitextů není ustálená, pro různé systémy existují různá nářečí, ovšem řada věcí je podobná či společná. Například pro zápis hyperlinků, ať už vnitřních nebo URL do Internetu, se vžilo používání hranatých závorek (přesný zápis se ovšem liší). Pokusem sjednotit odlehčené značkovací jazyky pro snadný přenos obsahu mezi různými wikisystémy je jazyk Creole."
+      "description":"Wikitext je ",
+      "type":"timespa"
     },
     {
       "@id": "/H_261",
@@ -118,12 +123,48 @@
        {
       "@id": "/test",
       "name": "test",
-      "start": 2068,
-      "end": 2540,
+      "start": 2004,
       "org": "TEST",
       "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "@id": "/first_photo",
+      "name": "First Photograph taken",
+      "start": 1826,
+      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
     }
-
+    ,
+    {
+      "@id": "/first_movie",
+      "name": "First Movie Screening",
+      "start": 1896,
+      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "@id": "/first_movie_sound",
+      "name": "First Movie With Sound",
+      "start": 1927,
+      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    }
+    ,
+    {
+      "@id": "/tv_broadcast",
+      "name": "First TV BroadCast",
+      "start": 1936,
+      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "@id": "/first_PC",
+      "name": "First Personal Computer the APPLE II",
+      "start": 1972,
+      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "@id": "/WWW",
+      "name": "WWW goes public",
+      "start": 1991,
+      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    }
   
 
 
