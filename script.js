@@ -1,160 +1,46 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,selectionPointArray,segmentCount,getYearDif, getFirstDecade, getLastDecade, digitCount,searchByName } from './functions.js';
+import {drawData,timeLine,selectionTimeline, selectionDrawData,openWindow} from './draw.js';
 
 // load the data
 const request = new Request("./data.jsonld");
 const response = await fetch(request);
 const jsonFile = await response.json();
 
-const data=jsonFile["@graph"];
-console.log(data);
-console.log(typeof(data[0].name))
+const timelineData=jsonFile["@graph"];
+console.log(timelineData);
 
 const windowHeight=window.innerHeight;
 const windowWidth=window.innerWidth;
 
-const map = {
-  "ITU-T":"red",
-  "JCT-VC":"blue",
-  "ICO/IEC MPEG":"green",
-  "TEST":"purple",
 
-}
-
-var selection = false;
-var circleCount = numberOfCircles();
-var gap = 125;
-var timeLineHeight= Math.round(windowHeight*(0.9));
-var timeLineHeightStart=0;
-var startPoint = 300; //the pixel the timeline starts on
-var endPoint = windowWidth -50; //the pixel the timeline starts on
-
-
+const history = []
+let selection = false;
+let timeLineHeight= Math.round(windowHeight*(0.9));
+let timeLineHeightStart=0;
+let startPoint = 300; //the pixel the timeline starts on
+let endPoint = windowWidth -50; //the pixel the timeline starts on
+let previusSelectionStart=[];
+let previusSelectionEnd=[];
 /*
--------------------------
--------------------------
--------------------------
--------------------------
-Functions Calculations
--------------------------
--------------------------
--------------------------
--------------------------
+console.log("first point",firstPoint(timelineData))
+console.log("lastpoint",lastPoint(timelineData))
+console.log("segmentLength",segmentLength(startPoint,endPoint,timelineData))
+console.log("pixelsperyear",pixelsPerYear(startPoint,endPoint,timelineData))
+console.log("firstdecade",getFirstDecade(timelineData))
+console.log("last decade",getLastDecade(timelineData))
+
+console.log("getyeardif",getYearDif(timelineData))
+console.log("calculate starter point",calculateStarterPoint(startPoint,endPoint,timelineData))
+console.log("numberof circles",numberOfCircles(timelineData))
+var exponent = digitCount(lastPoint(timelineData)-firstPoint(timelineData))
+console.log("last - first",((lastPoint(timelineData)-firstPoint(timelineData))))
+console.log("test",(10 ** (exponent-1) ))
+console.log("hovno",(lastPoint(timelineData)-firstPoint(timelineData))/(10**(exponent-1)))
+console.log("exponent",exponent)
 */
 
-function getRandomInt(min, max) {
-  min = Math.ceil(min);
-  max = Math.floor(max);
-  var randomInt =Math.floor(Math.random() * (max - min + 1)) + min;
-  return randomInt;
-}
 
-function getMinYear(){
-  var currentMin=3000;
-  for (let i = 0; i < Object.keys(data).length ; i++) {
-  if(data[i].start<currentMin){
-      currentMin = data[i].start;
-  }
-}
-return currentMin;
-}
-
-function getFirstDecade(){
-  var firstDecade=Math.floor(getMinYear()/(10))*(10);
-return firstDecade;
-}
-
-function getLastDecade(){
-  var lastDecade=Math.ceil(getMaxYear()/(10))*(10);
-return lastDecade;
-}
-
-function getYearDif(){
-  //var difference=getLastDecade()-getFirstDecade();
-  var difference=getMaxYear()-getMinYear()
-  return difference;
-}
-
-console.log("difference",getYearDif());
-
-function getMaxYear(){
-  var currentMax=0;
-  for (let i = 0; i < Object.keys(data).length ; i++) {
-  if(data[i].end>currentMax){
-      currentMax = data[i].end;
-  }
-}
-return currentMax;
-}
-
-function firstPoint(){
-  const n= digitCount(getYearDif());
-  var firstPoint=Math.floor(getMinYear()/(10 ** n))*(10**n);
-return firstPoint;
-}
-console.log(firstPoint());
-console.log(lastPoint());
-
-function lastPoint(){
-  const n= digitCount(getYearDif());
-  var lastPoint=Math.ceil(getMaxYear()/(10 ** n))*(10**n);
-  return lastPoint;
-}
-
-
-function pixelsPerYear(){   //calculates the how many pixels represent each year according to the size of the datasets
-  var pixelsPerYear = (endPoint-startPoint)/((lastPoint() - firstPoint()));
-  return pixelsPerYear;
-}
-console.log("gap*circlecount -1", gap * (circleCount - 1));
-console.log("pixelsperyear",pixelsPerYear());
-
-function segmentLength(){   //calculates how many pixels each segment has (decade, century,...)
-  var timeLineLength = (endPoint-startPoint);
-  var segmentLength = timeLineLength / numberOfCircles();
-  return segmentLength;
-}
-
-function calculateStarterPoint(){
-  /*var mid = windowWidth/2;
-  if(n % 2 == 0){
-    var position= (mid) - ((((n/2)-1)*gap) + (gap/2));
-    return position
-  }
-
-  if(n % 2 == 1){
-    var position = mid - Math.floor(n/2)*gap;
-    return position;
-  }*/
-  
-  var firstCirclePoint = startPoint + (segmentLength()/2)
-  return firstCirclePoint;
-}
-
-
-//calculates amoung of digits -1 to do divide by the correct amoung of 0 for further rounding up
-function digitCount(number){
-  var digitCount = number.toString().length;
-  return digitCount - 1;
-}
-
-
-
-function numberOfCircles(){
-  var numberCircles = Math.ceil((lastPoint()-firstPoint())/(10 ** digitCount(lastPoint()-firstPoint())))
-  return numberCircles;
-}
-
-/*
--------------------------
--------------------------
--------------------------
--------------------------
-D3 DRAW SVG
--------------------------
--------------------------
--------------------------
--------------------------
-*/
 
 var svg= d3.select("svg")
 .attr("width",windowWidth)
@@ -166,128 +52,12 @@ svg.append("rect")
 .attr("height","100%")
 .attr("fill","#e3e9e1ff");
 
-timeLine(startPoint,endPoint,timeLineHeightStart,timeLineHeight);
-drawData(startPoint,timeLineHeight);
+const screen = svg.append("g")
+  .attr("id", "screen");
 
-function timeLine(startWidth,endWidth,startHeight,endHeight){
-  svg.append("line")
-    .attr("x1", startWidth)
-    .attr("y1", endHeight)
-    .attr("x2", endWidth)
-    .attr("y2",endHeight)
-    .attr("stroke", "black")
-    .attr("stroke-width", 2)
-    ;
-
-for (let i = 0; i < numberOfCircles(); i++) {
-  const timeline =d3.select("svg")
-    .append("g");
-
-  timeline.append("circle")
-    .attr("class","selection")
-    .attr("cx", calculateStarterPoint()+(i * segmentLength()))
-    .attr("cy", endHeight)
-    .attr("r", 15)
-    .attr("fill", "steelblue")
-    .attr("data-time-section",i);
-}
-
-for (let i = 0; i < numberOfCircles()+1; i++) {
-  const timeline =d3.select("svg")
-    .append("g");
-
-  timeline.append("line")
-    .attr("x1", startWidth + i* segmentLength())
-    .attr("y1", startHeight)
-    .attr("x2", startWidth + i* segmentLength())
-    .attr("y2",endHeight)
-    .attr("stroke", "grey")
-    .attr("stroke-width", 2)
-    .style("opacity","30%")
-    ;
-
-  timeline.append("text")
-    .text(firstPoint()+ i*((lastPoint()-firstPoint())/numberOfCircles()) )
-    .attr("x", startWidth + i* segmentLength())
-    .attr("y",endHeight + 20)
-    .attr("fill", "black")
-    .attr("text-anchor","middle")
-}
-}
-
-function drawData(startWidth,endHeight){
-  let counter = 0;
-var circle = svg.selectAll(".data-circle")
-    .data(data)
-    .enter()
-    .append("g")
-    .attr("class","data-circle")
-    .attr("id",() => `gr${++counter}`);
-
-        circle.append("ellipse")
-        .attr("cx",function(d){
-          var point = startWidth+((((d.start+d.end)/2) - firstPoint())*pixelsPerYear());
-          return point;
-        })
-        .attr("cy", d=>getRandomInt(50,(endHeight - 30)))
-        .attr("rx", function(d){
-          var centerpoint = startWidth+((((d.start+d.end)/2) - firstPoint())*pixelsPerYear());
-          var edgepoint =   startWidth+(((d.start)-firstPoint())*pixelsPerYear())
-          return centerpoint - edgepoint;
-        })
-        .attr("ry",30)
-        .attr("fill", d => map[d.org])
-        .attr("opacity",0.3) ;
-
-    circle.append("circle")
-        
-        .attr("cx",function(d){
-          var point = startWidth+((((d.start+d.end)/2) - firstPoint())*pixelsPerYear());
-          return point;
-        })
-        .attr("cy", function(d) {
-          return d3.select(this.parentNode).select("ellipse").attr("cy");
-          })
-        .attr("r",function(d) {
-          if (d3.select(this.parentNode).select("ellipse").attr("rx") <30){
-              return d3.select(this.parentNode).select("ellipse").attr("rx")
-          }
-          else
-            return 30;
-          })
-        .attr("fill", d => map[d.org])
-        .attr("opacity",0.5) ;
-
-
-
-    circle.append("text")
-       /*.text(function(d) {
-        return d3.select(this.parentNode).attr("id");
-        })*/
-
-        .text(d => d.name)
-        /*.text(function(d){
-          var point = (((d.start+d.end)/2) );
-          return point;
-        })*/
-        .style("user-select", "none")
-
-        .attr("x",function(d){
-          var point = startPoint+((((d.start+d.end)/2) - firstPoint())*pixelsPerYear());
-          return point;
-        }).
-        attr("y", function(d) {
-          return d3.select(this.parentNode).select("circle").attr("cy");
-          })
-        
-        .attr("fill", "black")
-        .attr("text-anchor","middle")
-   ;
-
-}
-
-
-
+timeLine(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen);
+drawData(startPoint,endPoint,timeLineHeight,timelineData,screen);
+history.push(svg.node().outerHTML);
 /*
 -------------------------
 -------------------------
@@ -299,6 +69,7 @@ EVENT LISTENERS
 -------------------------
 -------------------------
 */
+
 let startX = 0, startY = 0;
 let activeG = null;
 let currentX = 50, currentY = 50;
@@ -363,33 +134,84 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-console.log("to the power",10 ** digitCount(getYearDif()));
-console.log("digitCouunt",digitCount(getYearDif()));
-console.log("year dif",getYearDif());
-console.log("function test",numberOfCircles());
-console.log("max",lastPoint());
-console.log("min",firstPoint());
-console.log("first decade",getFirstDecade());
-console.log("last decade",getLastDecade());
+
+
+
 
 
 document.addEventListener("click", (e) => {
   const g = e.target.closest("circle.selection");
   if (!g) return;
   if(selection){
-    console.log("mooooooooooooo",g.dataset.timeSection)
-    if(g.dataset.timeSection==0){
+    var n =parseInt(g.dataset.timeSection);
+    console.log("mooooooooooooo",n)
+    if(n==0){
       console.log("first")
+      d3.select("#screen").remove();
+      d3.select("svg")
+      const screen = svg.append("g")
+      .attr("id", "screen");
+
+      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
+      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
+      previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
+      previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
+        console.log("chungus",previusSelectionStart[previusSelectionStart.length -1])
+      console.log("mungus",previusSelectionEnd[previusSelectionEnd.length -1])
     }
-    else if(g.dataset.timeSection==numberOfCircles()-1){
+    else if(n==numberOfCircles(timelineData)-1){
       console.log("last")
+      d3.select("#screen").remove();
+      d3.select("svg")
+      const screen = svg.append("g")
+      .attr("id", "screen");
+      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
+      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
+      previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
+      previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
+      console.log("chungus",previusSelectionStart[previusSelectionStart.length -1])
+      console.log("mungus",previusSelectionEnd[previusSelectionEnd.length -1])
+      
+
+//code to pop previous saved svg/html dom
+
+     /* setTimeout(() => {
+    const previous = history.pop();
+    if (previous) {
+        svg.node().outerHTML = previous;
+        svg = d3.select("svg"); // reselect the new SVG
+    }
+    console.log("Original SVG restored after 3 seconds");
+}, 3000);
+*/
     }
     else{
       console.log("between")
+      d3.select("#screen").remove();
+      d3.select("svg")
+      const screen = svg.append("g")
+      .attr("id", "screen");
+      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,12,n,previusSelectionStart,previusSelectionEnd)
+      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,12,n,previusSelectionStart,previusSelectionEnd)
+      previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
+      previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
     }
   }
+
+  
   
 });
+
+document.addEventListener("dblclick", (e) => {
+  const g = e.target.closest("g.data-circle");
+  if (!g) return;
+  
+  openWindow(svg,g,timelineData);
+  //console.log(searchByName(g.querySelector("text").textContent,timelineData))
+//g.querySelector("text")
+}
+
+)
 
 
 //test
