@@ -174,7 +174,9 @@ var circle = svg.selectAll(".data-circle")
 }
 
 
-function selectionTimeline(startWidth,endWidth,startHeight,endHeight,data,svg,circleAmount,n){
+function selectionTimeline(startWidth,endWidth,startHeight,endHeight,data,svg,circleAmount,n,previusSelectionStart,previusSelectionEnd){
+    console.log(previusSelectionStart)
+    console.log(previusSelectionEnd)
   svg.append("line")
     .attr("x1", startWidth)
     .attr("y1", endHeight)
@@ -212,7 +214,7 @@ for (let i = 0; i < circleAmount+1; i++) {
     ;
 
   timeline.append("text")
-    .text(selectionPointArray(selectionStart(data,n),selectionEnd(data,n),data)[i])
+    .text(selectionPointArray(selectionStart(data,n,previusSelectionStart,previusSelectionEnd),selectionEnd(data,n,previusSelectionStart,previusSelectionEnd),data)[i])
     .attr("x", startWidth + i* ((endWidth-startWidth)/circleAmount))
     .attr("y",endHeight + 20)
     .attr("fill", "black")
@@ -221,7 +223,7 @@ for (let i = 0; i < circleAmount+1; i++) {
 }
 
 
-function selectionDrawData(startWidth,endWidth,endHeight,data,svg,circleAmount,n){
+function selectionDrawData(startWidth,endWidth,endHeight,data,svg,circleAmount,n,previusSelectionStart,previusSelectionEnd){
   let counter = 0;
 var circle = svg.selectAll(".data-circle")
     .data(data)
@@ -248,7 +250,7 @@ var circle = svg.selectAll(".data-circle")
     circle.append("circle")
         
         .attr("cx", function(d) {
-        return pixelSelection(startWidth, endWidth, data, d.start, n, circleAmount);
+        return pixelSelection(startWidth, endWidth, data, d.start, n, circleAmount,previusSelectionStart,previusSelectionEnd);
         })
         .attr("cy",/* function(d) {
           //return d3.select(this.parentNode).select("ellipse").attr("cy");
@@ -278,7 +280,7 @@ var circle = svg.selectAll(".data-circle")
         .style("user-select", "none")
 
         .attr("x",function(d){
-          return pixelSelection(startWidth, endWidth, data, d.start, n, circleAmount);
+          return pixelSelection(startWidth, endWidth, data, d.start, n, circleAmount,previusSelectionStart,previusSelectionEnd);
         }).
         attr("y", function(d) {
           return d3.select(this.parentNode).select("circle").attr("cy");

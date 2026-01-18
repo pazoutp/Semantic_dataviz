@@ -20,9 +20,9 @@ let timeLineHeight= Math.round(windowHeight*(0.9));
 let timeLineHeightStart=0;
 let startPoint = 300; //the pixel the timeline starts on
 let endPoint = windowWidth -50; //the pixel the timeline starts on
-let previusSelectionStart=0;
-let previusSelectionEnd=0;
-
+let previusSelectionStart=[];
+let previusSelectionEnd=[];
+/*
 console.log("first point",firstPoint(timelineData))
 console.log("lastpoint",lastPoint(timelineData))
 console.log("segmentLength",segmentLength(startPoint,endPoint,timelineData))
@@ -38,7 +38,7 @@ console.log("last - first",((lastPoint(timelineData)-firstPoint(timelineData))))
 console.log("test",(10 ** (exponent-1) ))
 console.log("hovno",(lastPoint(timelineData)-firstPoint(timelineData))/(10**(exponent-1)))
 console.log("exponent",exponent)
-
+*/
 
 
 
@@ -146,23 +146,31 @@ document.addEventListener("click", (e) => {
     var n =parseInt(g.dataset.timeSection);
     console.log("mooooooooooooo",n)
     if(n==0){
- 
+      console.log("first")
       d3.select("#screen").remove();
       d3.select("svg")
       const screen = svg.append("g")
       .attr("id", "screen");
 
-      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n)
-      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n)
+      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
+      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
+      previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
+      previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
+        console.log("chungus",previusSelectionStart[previusSelectionStart.length -1])
+      console.log("mungus",previusSelectionEnd[previusSelectionEnd.length -1])
     }
     else if(n==numberOfCircles(timelineData)-1){
-     
+      console.log("last")
       d3.select("#screen").remove();
       d3.select("svg")
       const screen = svg.append("g")
       .attr("id", "screen");
-      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n)
-      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n)
+      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
+      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
+      previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
+      previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
+      console.log("chungus",previusSelectionStart[previusSelectionStart.length -1])
+      console.log("mungus",previusSelectionEnd[previusSelectionEnd.length -1])
       
 
 //code to pop previous saved svg/html dom
@@ -178,13 +186,15 @@ document.addEventListener("click", (e) => {
 */
     }
     else{
+      console.log("between")
       d3.select("#screen").remove();
       d3.select("svg")
       const screen = svg.append("g")
       .attr("id", "screen");
-      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,12,n)
-      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,12,n)
-      previusSelectionStart=selectionStart
+      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,12,n,previusSelectionStart,previusSelectionEnd)
+      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,12,n,previusSelectionStart,previusSelectionEnd)
+      previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
+      previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
     }
   }
 
@@ -197,7 +207,7 @@ document.addEventListener("dblclick", (e) => {
   if (!g) return;
   
   openWindow(svg,g,timelineData);
-  console.log(searchByName(g.querySelector("text").textContent,timelineData))
+  //console.log(searchByName(g.querySelector("text").textContent,timelineData))
 //g.querySelector("text")
 }
 

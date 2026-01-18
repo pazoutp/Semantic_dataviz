@@ -111,8 +111,6 @@ function digitCount(number){
 
 function numberOfCircles(data){
   var exponent = digitCount(lastPoint(data)-firstPoint(data))
-  console.log("number of circles -------------------------------------")
-  console.log("exponent",exponent)
   var numberCircles = Math.ceil((lastPoint(data)-firstPoint(data))/(10 ** exponent ))
   /*if(((getYearDif(data)) % (10** exponent)==0) ) {
     let result = Math.ceil((lastPoint(data)-firstPoint(data))/(10**(exponent-1)))
@@ -121,7 +119,6 @@ function numberOfCircles(data){
     
   }
   else {*/
-    console.log("result 2",numberCircles)
     return numberCircles
   //}
   
@@ -132,18 +129,48 @@ function numberOfCircles(data){
 
 
 //function for calculating the end point for the zoom
-function selectionEnd(data,n){
- var start = firstPoint(data)
- 
- var end = (((lastPoint(data)-start) /numberOfCircles(data))*(n+1))+start
+function selectionEnd(data,n,previusSelectionStart,previusSelectionEnd){
+ // console.log("selectionEnd")
+let start = firstPoint(data)
+let previousStartLength=previusSelectionStart.length
+let selectionArrayStart = previusSelectionStart[previousStartLength -1] //the last added thing into previousSelection=[]
+  if (previusSelectionEnd.length === 0){
+  //console.log("1 -----------------")
+ let end = (((lastPoint(data)-start) /numberOfCircles(data))*(n+1))+start
+ //console.log(end)
  return end;
 }
+else{
+  //console.log("2-------------------")
+let startSelection = selectionArrayStart + ((previusSelectionEnd[previusSelectionEnd.length -1]-selectionArrayStart)/10)*(n+1)  //not sure musim domyslet
+//console.log(startSelection)
+return startSelection
+}
+ 
+}
 
-function selectionStart(data,n){
+function selectionStart(data,n,previusSelectionStart,previusSelectionEnd){
+  //console.log("selectionStart")
+  
   let start = firstPoint(data)
-  let startSelection = start + (((lastPoint(data)-start) /numberOfCircles(data))* n)
-  console.log("pindourek")
-  return startSelection
+  let previousStartLength=previusSelectionStart.length
+  let selectionArrayStart = previusSelectionStart[previousStartLength -1] //the last added thing into previousSelection=[]
+  //console.log("previousStartLength",previousStartLength)
+  //console.log("selectionArrayStart",selectionArrayStart)
+  if(previousStartLength === 0){
+      //console.log("1 -----------------")
+      let startSelection = start + (((lastPoint(data)-start) /numberOfCircles(data))* n)
+      //console.log(startSelection)
+      return startSelection
+  }
+  else{
+    //console.log("2 -----------------")
+    //console.log("selectionArrayEnd",previusSelectionEnd[previusSelectionEnd.length -1])
+    let startSelection = selectionArrayStart + ((previusSelectionEnd[previusSelectionEnd.length -1]-selectionArrayStart)/10)*n  //not sure musim domyslet
+    //console.log(startSelection)
+    return startSelection
+}
+
 }
 
 function segmentCount(start,end){
@@ -153,6 +180,8 @@ function segmentCount(start,end){
 }
 
 function selectionPointArray(selectionStart,selectionEnd,data){
+  //console.log(selectionStart)
+  //console.log(selectionEnd)
     let selectionPointArray=[]
     selectionPointArray[0]=firstPoint(data)
     let increment = (selectionEnd-selectionStart)/10
@@ -196,12 +225,10 @@ function selectionPointArray(selectionStart,selectionEnd,data){
 };
 
 
-function pixelSelection(startWidth,endWidth,data,year,n,circleAmount){
-  console.log(year)
+function pixelSelection(startWidth,endWidth,data,year,n,circleAmount,previusSelectionStart,previusSelectionEnd){
   let segmentLengthSelection = (endWidth - startWidth)/circleAmount
-  let StartSelection = selectionStart(data,n)
-  let endSelection = selectionEnd(data,n)
-  console.log(endSelection)
+  let StartSelection = selectionStart(data,n,previusSelectionStart,previusSelectionEnd)
+  let endSelection = selectionEnd(data,n,previusSelectionStart,previusSelectionEnd)
   let firstYear = firstPoint(data)
   let lastYear = lastPoint(data)
   if (year <StartSelection ){
@@ -236,9 +263,6 @@ function pixelSelection(startWidth,endWidth,data,year,n,circleAmount){
       else{
         let pixelsPerYear = segmentLengthSelection / (lastYear - endSelection)
         let point = startWidth + (segmentLengthSelection*circleAmount) + (year-lastYear)*pixelsPerYear
-        console.log(startWidth)
-        console.log(segmentLengthSelection)
-        console.log(point)
         return point
       }
     }
@@ -246,10 +270,8 @@ function pixelSelection(startWidth,endWidth,data,year,n,circleAmount){
 }
 
 function searchByName(name,data){
-  console.log("keys",Object.keys(data).length)
   for( let i=0; i<Object.keys(data).length;i++){
     if (data[i].name == name){
-      console.log(data[i].name)
       return data[i]
     }
   }
