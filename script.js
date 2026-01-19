@@ -1,5 +1,5 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,selectionPointArray,segmentCount,getYearDif, getFirstDecade, getLastDecade, digitCount,searchByName } from './functions.js';
+import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,typeCount,typeMap,selectionPointArray,segmentCount,getYearDif, getFirstDecade, getLastDecade, digitCount,searchByName } from './functions.js';
 import {drawData,timeLine,selectionTimeline, selectionDrawData,openWindow} from './draw.js';
 
 // load the data
@@ -18,10 +18,11 @@ const history = []
 let selection = false;
 let timeLineHeight= Math.round(windowHeight*(0.9));
 let timeLineHeightStart=0;
-let startPoint = 300; //the pixel the timeline starts on
+let startPoint = 100; //the pixel the timeline starts on
 let endPoint = windowWidth -50; //the pixel the timeline starts on
 let previusSelectionStart=[];
 let previusSelectionEnd=[];
+console.log("typeMap",typeMap(timelineData,timeLineHeight))
 /*
 console.log("first point",firstPoint(timelineData))
 console.log("lastpoint",lastPoint(timelineData))
@@ -140,6 +141,8 @@ document.addEventListener("keydown", (event) => {
 
 
 document.addEventListener("click", (e) => {
+  const count = document.getElementsByClassName("selection").length;
+  console.log("chungusamongus",count);
   const g = e.target.closest("circle.selection");
   if (!g) return;
   if(selection){
@@ -159,7 +162,7 @@ document.addEventListener("click", (e) => {
         console.log("chungus",previusSelectionStart[previusSelectionStart.length -1])
       console.log("mungus",previusSelectionEnd[previusSelectionEnd.length -1])
     }
-    else if(n==numberOfCircles(timelineData)-1){
+    else if(n==count-1){
       console.log("last")
       d3.select("#screen").remove();
       d3.select("svg")
@@ -173,17 +176,7 @@ document.addEventListener("click", (e) => {
       console.log("mungus",previusSelectionEnd[previusSelectionEnd.length -1])
       
 
-//code to pop previous saved svg/html dom
 
-     /* setTimeout(() => {
-    const previous = history.pop();
-    if (previous) {
-        svg.node().outerHTML = previous;
-        svg = d3.select("svg"); // reselect the new SVG
-    }
-    console.log("Original SVG restored after 3 seconds");
-}, 3000);
-*/
     }
     else{
       console.log("between")
@@ -201,6 +194,19 @@ document.addEventListener("click", (e) => {
   
   
 });
+
+
+//code to pop previous saved svg/html dom
+
+     /* setTimeout(() => {
+    const previous = history.pop();
+    if (previous) {
+        svg.node().outerHTML = previous;
+        svg = d3.select("svg"); // reselect the new SVG
+    }
+    console.log("Original SVG restored after 3 seconds");
+}, 3000);
+*/
 
 document.addEventListener("dblclick", (e) => {
   const g = e.target.closest("g.data-circle");

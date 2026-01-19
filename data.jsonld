@@ -2,9 +2,7 @@
   "@context": {
     "@vocab": "/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "timespan": {
-    "@type": "xsd:boolean"
-  },
+    "type":"type",
     "name": "name",
     "start": "start",
     "end": "end",
@@ -15,15 +13,16 @@
   "@graph": [
     {
       "@id": "/H_120",
+      "type":"video",
       "name": "H.120",
       "start": 1984,
       "end": 1987,
       "org": "ITU-T",
-      "description":"Wikitext je ",
-      "type":"timespa"
+      "description":"Wikitext je "
     },
     {
       "@id": "/H_261",
+      "type":"video",
       "name": "H.261",
       "start": 1988,
       "end": 1994,
@@ -32,6 +31,7 @@
     },
     {
       "@id": "/H_262",
+      "type":"video",
       "name": "H.262",
       "start": 1995,
       "end": 2002,
@@ -40,6 +40,7 @@
     },
     {
       "@id": "/H_263",
+      "type":"video",
       "name": "H.263",
       "start": 1996,
       "end": 2003,
@@ -48,6 +49,7 @@
     },
     {
       "@id": "/H_264",
+      "type":"video",
       "name": "H.264",
       "start": 2003, 
       "end": 2012,
@@ -56,6 +58,7 @@
     },
     {
       "@id": "/H_265",
+      "type":"video",
       "name": "H.265",
       "start": 2013,
       "end": 2016,
@@ -64,6 +67,7 @@
     },
     {
       "@id": "/H_266",
+      "type":"video",
       "name": "H.266",
       "start": 2017,
       "end": 2024,
@@ -72,6 +76,7 @@
     },
     {
       "@id": "/MPEG1_Part_1",
+      "type":"video",
       "name": "MPEG-1 Part 1",
       "start": 1993,
       "end": 1994,
@@ -80,6 +85,7 @@
     },
     {
       "@id": "/MPEG2_Part_2",
+      "type":"video",
       "name": "MPEG-2 Part 2",
       "start": 1995,
       "end": 2002,
@@ -88,6 +94,7 @@
     },
     {
       "@id": "/MPEG4_Part_2",
+      "type":"video",
       "name": "MPEG-4 Part 2",
       "start": 1999,
       "end": 2002,
@@ -96,6 +103,7 @@
     },
     {
       "@id": "/MPEG4_AVC",
+      "type":"video",
       "name": "MPEG-4 AVC",
       "start": 2003,
       "end": 2012,
@@ -104,6 +112,7 @@
     },
     {
       "@id": "/MPEGH_HEVC",
+      "type":"video",
       "name": "MPEG-H HEVC",
       "start": 2013,
       "end": 2016,
@@ -113,23 +122,17 @@
     },
     {
       "@id": "/MPEGI_Part_3",
+      "type":"video",
       "name": "MPEG-I Part 3",
       "start": 2017,
       "end": 2024,
       "org": ["JCT-VC", "ICO/IEC MPEG"],
       "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
     },
-
-       {
-      "@id": "/test",
-      "name": "test",
-      "start": 2004,
-      "org": "TEST",
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
-    },
     {
       "@id": "/first_photo",
       "name": "First Photograph taken",
+      "type":"history",
       "start": 1826,
       "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
     }
@@ -137,11 +140,13 @@
     {
       "@id": "/first_movie",
       "name": "First Movie Screening",
+      "type":"history",
       "start": 1896,
       "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
     },
     {
       "@id": "/first_movie_sound",
+      "type":"history",
       "name": "First Movie With Sound",
       "start": 1927,
       "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
@@ -149,20 +154,31 @@
     ,
     {
       "@id": "/tv_broadcast",
+      "type":"history",
       "name": "First TV BroadCast",
       "start": 1936,
       "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
     },
     {
       "@id": "/first_PC",
+      "type":"history",
       "name": "First Personal Computer the APPLE II",
       "start": 1972,
       "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
     },
     {
       "@id": "/WWW",
+      "type":"history",
       "name": "WWW goes public",
       "start": 1991,
+      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    }
+    ,{
+      "@id": "/test",
+      "type":"test",
+      "name": "test",
+      "start": 2004,
+      "org": "TEST",
       "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
     }
   

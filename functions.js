@@ -30,6 +30,11 @@ function getMaxYear(data){
       currentMax = data[i].end;
   }
 }
+  for (let i = 0; i < Object.keys(data).length ; i++) {
+  if(data[i].start>currentMax){
+      currentMax = data[i].start;
+  }
+}
 return currentMax;
 }
 
@@ -278,4 +283,39 @@ function searchByName(name,data){
 
 }
 
-export { segmentLength,calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,segmentCount,getYearDif,getFirstDecade,getLastDecade,digitCount,selectionPointArray,pixelSelection,searchByName};
+
+function typeCount(data){
+  let values=[]
+  let count=0
+  for(let item of data){
+    if (!(values.includes(item.type))){
+      values.push(item.type);
+      count++;
+    }
+  }
+  return count
+}
+
+function typeArray(data){
+  let values=[]
+  for(let item of data){
+    if (!(values.includes(item.type))){
+      values.push(item.type);
+    }
+  }
+  return values
+}
+
+function typeMap(data,timeLineHeight){
+  let map={}
+  let count=typeCount(data)
+  let array=typeArray(data)
+  let startPoint=timeLineHeight/(2*count)
+  let segmentLength=timeLineHeight/count
+  for (let i=0;i<count;i++){
+    map[array[i]]=startPoint+i*segmentLength;
+  }
+  return map
+}
+
+export { segmentLength,calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,segmentCount,getYearDif,getFirstDecade,getLastDecade,digitCount,selectionPointArray,pixelSelection,searchByName,typeCount,typeMap};

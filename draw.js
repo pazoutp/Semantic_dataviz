@@ -1,5 +1,5 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionPointArray,selectionStart,selectionEnd,pixelSelection,searchByName } from './functions.js';
+import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionPointArray,selectionStart,selectionEnd,pixelSelection,searchByName,typeMap } from './functions.js';
 
 const map = {
   "ITU-T":"red",
@@ -73,7 +73,12 @@ var circle = svg.selectAll(".data-circle")
           var point = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
           return point;
         })
-        .attr("cy", d=>getRandomInt(50,(endHeight - 30)))
+        .attr("cy", function(d){
+          let point =typeMap(data,endHeight)[d.type];
+          console.log(point)
+          return point
+          //return getRandomInt(50,(endHeight - 30))
+        })
         .attr("rx", function(d){
           var centerpoint = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
           var edgepoint =   startWidth+(((d.start)-firstPoint(data))*pixelsPerYear(startWidth,endWidth,data))
@@ -86,7 +91,7 @@ var circle = svg.selectAll(".data-circle")
     g.append("circle")
         
         .attr("cx",function(d){
-          var point = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
+          return d3.select(this.parentNode).select("ellipse").attr("cx");
           return point;
         })
         .attr("cy", function(d) {
@@ -117,8 +122,7 @@ var circle = svg.selectAll(".data-circle")
         .style("user-select", "none")
 
         .attr("x",function(d){
-          var point = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
-          return point;
+          return d3.select(this.parentNode).select("circle").attr("cx");
         }).
         attr("y", function(d) {
           return d3.select(this.parentNode).select("circle").attr("cy");
@@ -136,7 +140,10 @@ var circle = svg.selectAll(".data-circle")
           var point = startWidth+((d.start - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
           return point;
         })
-        .attr("cy", d=>getRandomInt(50,(endHeight - 30)))
+        .attr("cy", function(d){
+          return typeMap(data,endHeight)[d.type]
+          //return getRandomInt(50,(endHeight - 30))
+        })
         .attr("r",30)
         .attr("fill", d => map[d.org])
         .attr("fill-opacity",0.5) ;
@@ -252,9 +259,12 @@ var circle = svg.selectAll(".data-circle")
         .attr("cx", function(d) {
         return pixelSelection(startWidth, endWidth, data, d.start, n, circleAmount,previusSelectionStart,previusSelectionEnd);
         })
-        .attr("cy",/* function(d) {
-          //return d3.select(this.parentNode).select("ellipse").attr("cy");
-          }*/d=>getRandomInt(50,(endHeight - 30)))
+        .attr("cy", function(d){
+          let point =typeMap(data,endHeight)[d.type];
+          console.log(point)
+          return point
+          //return getRandomInt(50,(endHeight - 30))
+        })
         .attr("r",/*function(d) {
           if (d3.select(this.parentNode).select("ellipse").attr("rx") <30){
               return d3.select(this.parentNode).select("ellipse").attr("rx")
