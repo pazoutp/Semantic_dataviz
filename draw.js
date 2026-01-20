@@ -64,7 +64,8 @@ var circle = svg.selectAll(".data-circle")
     .append("g")
     .attr("class","data-circle")
     .attr("id",() => `gr${++counter}`);
-
+let endCounter=0;
+let pointCounter=0;
     circle.each(function(d) {
       const g = d3.select(this);
       if (Object.keys(d).includes("end")) {
@@ -74,8 +75,14 @@ var circle = svg.selectAll(".data-circle")
           return point;
         })
         .attr("cy", function(d){
+          console.log("not point",endCounter)
           let point =typeMap(data,endHeight)[d.type];
-          console.log(point)
+          if(endCounter % 2 ==0){
+            point = point +20
+          }
+          else{
+            point = point -20
+          }
           return point
           //return getRandomInt(50,(endHeight - 30))
         })
@@ -130,7 +137,8 @@ var circle = svg.selectAll(".data-circle")
         
         .attr("fill", "black")
         .attr("text-anchor","middle")
-   ;}
+   ;
+  endCounter++}
 
    else{
     g.append("circle")
@@ -140,8 +148,15 @@ var circle = svg.selectAll(".data-circle")
           var point = startWidth+((d.start - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
           return point;
         })
-        .attr("cy", function(d){
-          return typeMap(data,endHeight)[d.type]
+        .attr("cy", function(d,i){
+          let point=typeMap(data,endHeight)[d.type]
+          if(pointCounter % 2 ==0){
+            point = point +20
+          }
+          else{
+            point = point -20
+          }
+          return point
           //return getRandomInt(50,(endHeight - 30))
         })
         .attr("r",30)
@@ -173,7 +188,7 @@ var circle = svg.selectAll(".data-circle")
         .attr("fill", "black")
         .attr("text-anchor","middle")
    ;
-    
+    pointCounter++;
 
    }
   }

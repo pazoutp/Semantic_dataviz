@@ -146,8 +146,15 @@ let selectionArrayStart = previusSelectionStart[previousStartLength -1] //the la
  return end;
 }
 else{
+  let startSelection=0
+  if(start == selectionArrayStart){
+    startSelection = selectionArrayStart + ((previusSelectionEnd[previusSelectionEnd.length -1]-selectionArrayStart)/10)*(n+1)
+  }
+  else{
+    startSelection = selectionArrayStart + ((previusSelectionEnd[previusSelectionEnd.length -1]-selectionArrayStart)/10)*(n)
+  }
   //console.log("2-------------------")
-let startSelection = selectionArrayStart + ((previusSelectionEnd[previusSelectionEnd.length -1]-selectionArrayStart)/10)*(n+1)  //not sure musim domyslet
+  //not sure musim domyslet
 //console.log(startSelection)
 return startSelection
 }
@@ -169,9 +176,16 @@ function selectionStart(data,n,previusSelectionStart,previusSelectionEnd){
       return startSelection
   }
   else{
+    let startSelection=0
+    if(start == selectionArrayStart){
+      startSelection = selectionArrayStart + ((previusSelectionEnd[previusSelectionEnd.length -1]-selectionArrayStart)/10)*(n)
+    }
+    else{
+      startSelection = selectionArrayStart + ((previusSelectionEnd[previusSelectionEnd.length -1]-selectionArrayStart)/10)*(n-1)
+    }
     //console.log("2 -----------------")
     //console.log("selectionArrayEnd",previusSelectionEnd[previusSelectionEnd.length -1])
-    let startSelection = selectionArrayStart + ((previusSelectionEnd[previusSelectionEnd.length -1]-selectionArrayStart)/10)*n  //not sure musim domyslet
+      //not sure musim domyslet
     //console.log(startSelection)
     return startSelection
 }
@@ -185,8 +199,8 @@ function segmentCount(start,end){
 }
 
 function selectionPointArray(selectionStart,selectionEnd,data){
-  //console.log(selectionStart)
-  //console.log(selectionEnd)
+  console.log(selectionStart)
+  console.log(selectionEnd)
     let selectionPointArray=[]
     selectionPointArray[0]=firstPoint(data)
     let increment = (selectionEnd-selectionStart)/10
