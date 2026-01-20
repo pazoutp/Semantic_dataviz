@@ -148,10 +148,11 @@ document.addEventListener("click", (e) => {
   if(selection){
     var n =parseInt(g.dataset.timeSection);
     console.log("mooooooooooooo",n)
-    d3.select("#screen").remove();
-    d3.select("svg")
-      const screen = svg.append("g")
-      .attr("id", "screen");
+    const thesvg=d3.select("svg");
+    const oldscreen =d3.select("#screen")
+    const screen = svg.append("g")
+      .attr("id", "screen-next")
+      .style("opacity",0);
     if(n==0){
       console.log("first")
     
@@ -178,6 +179,14 @@ document.addEventListener("click", (e) => {
     }
     previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
     previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
+    oldscreen.transition()
+      .duration(100)
+      .style("opacity,0")
+      .on("end",()=>oldscreen.remove());
+    screen.transition()
+  .duration(750)
+  .style("opacity", 1)
+  .on("end", () => screen.attr("id", "screen"));
   }
 
   

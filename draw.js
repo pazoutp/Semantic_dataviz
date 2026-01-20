@@ -75,7 +75,6 @@ let pointCounter=0;
           return point;
         })
         .attr("cy", function(d){
-          console.log("not point",endCounter)
           let point =typeMap(data,endHeight)[d.type];
           if(endCounter % 2 ==0){
             point = point +20
@@ -197,8 +196,6 @@ let pointCounter=0;
 
 
 function selectionTimeline(startWidth,endWidth,startHeight,endHeight,data,svg,circleAmount,n,previusSelectionStart,previusSelectionEnd){
-    console.log(previusSelectionStart)
-    console.log(previusSelectionEnd)
   svg.append("line")
     .attr("x1", startWidth)
     .attr("y1", endHeight)
@@ -253,26 +250,41 @@ var circle = svg.selectAll(".data-circle")
     .append("g")
     .attr("class","data-circle")
     .attr("id",() => `gr${++counter}`);
-      /*
-        circle.append("ellipse")
+    circle.each(function(d) {
+      const g = d3.select(this);
+      let startPoint=pixelSelection(startWidth, endWidth, data, d.start, n, circleAmount,previusSelectionStart,previusSelectionEnd)
+        if(Object.keys(d).includes("end")){
+        let endPoint=pixelSelection(startWidth, endWidth, data, d.end, n, circleAmount,previusSelectionStart,previusSelectionEnd)
+        g.append("ellipse")
         .attr("cx",function(d){
-          var point = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
+          let point = (startPoint+endPoint)/2;
+          console.log("point",point)
           return point;
         })
-        .attr("cy", d=>getRandomInt(50,(endHeight - 30)))
+        .attr("cy", function(d){
+          let point =typeMap(data,endHeight)[d.type];
+          return point
+          //return getRandomInt(50,(endHeight - 30))
+        })
         .attr("rx", function(d){
-          var centerpoint = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
-          var edgepoint =   startWidth+(((d.start)-firstPoint(data))*pixelsPerYear(startWidth,endWidth,data))
-          return centerpoint - edgepoint;
+          
+          return (endPoint-startPoint)/2;
         })
         .attr("ry",30)
         .attr("fill", d => map[d.org])
         .attr("opacity",0.3) ;
-    */
-    circle.append("circle")
-        
+          
+        }
+
+        g.append("circle")
         .attr("cx", function(d) {
-        return pixelSelection(startWidth, endWidth, data, d.start, n, circleAmount,previusSelectionStart,previusSelectionEnd);
+          if(!(d3.select(this.parentNode).select("ellipse")).empty()){
+            return d3.select(this.parentNode).select("ellipse").attr("cx");
+          }
+          else{
+            return pixelSelection(startWidth, endWidth, data, d.start, n, circleAmount,previusSelectionStart,previusSelectionEnd);
+          } 
+        
         })
         .attr("cy", function(d){
           let point =typeMap(data,endHeight)[d.type];
@@ -280,19 +292,23 @@ var circle = svg.selectAll(".data-circle")
           return point
           //return getRandomInt(50,(endHeight - 30))
         })
-        .attr("r",/*function(d) {
-          if (d3.select(this.parentNode).select("ellipse").attr("rx") <30){
-              return d3.select(this.parentNode).select("ellipse").attr("rx")
+        .attr("r",function(d) {
+          if(!(d3.select(this.parentNode).select("ellipse")).empty()){
+              if (d3.select(this.parentNode).select("ellipse").attr("rx") <30){
+              return d3.select(this.parentNode).select("ellipse").attr("rx");
           }
           else
             return 30;
-          }*/30)
+          }
+          else return 30;
+          }
+          )
         .attr("fill", d => map[d.org])
         .attr("opacity",0.5) ;
 
 
 
-    circle.append("text")
+    g.append("text")
        /*.text(function(d) {
         return d3.select(this.parentNode).attr("id");
         })*/
@@ -305,15 +321,15 @@ var circle = svg.selectAll(".data-circle")
         .style("user-select", "none")
 
         .attr("x",function(d){
-          return pixelSelection(startWidth, endWidth, data, d.start, n, circleAmount,previusSelectionStart,previusSelectionEnd);
+          return d3.select(this.parentNode).select("circle").attr("cx");
         }).
         attr("y", function(d) {
           return d3.select(this.parentNode).select("circle").attr("cy");
           })
         
         .attr("fill", "black")
-        .attr("text-anchor","middle")
-   ;
+        .attr("text-anchor","middle");
+    })
 
 }
 
@@ -330,7 +346,13 @@ function openWindow(svg,g,data){
   const infoWindow = svg.append("foreignObject")
   .style("overflow-y", "auto")
   .attr("x", circleCenterX - boxWidth/2)
-  .attr("y", circleCenterY - boxHeight - circleR -20)
+  .attr("y",function(d){
+    let y = circleCenterY - boxHeight - circleR -20
+    if(y<0){
+      y = circleCenterY + boxHeight + circleR+20
+    }
+    return y;
+  } )
   .attr("class","infoBox")
   .attr("width", boxWidth)
   .attr("height", boxHeight);
@@ -347,8 +369,15 @@ function openWindow(svg,g,data){
   .style("word-break", "break-word")
   .style("overflow-y", "auto")
 
-  for (let i=1;i<Object.keys(objectInfo).length;i++){
-    div.append("p").text(Object.keys(objectInfo)[i]+": "+objectInfo[Object.keys(objectInfo)[i]]);
+  for (let i=2;i<Object.keys(objectInfo).length;i++){
+    if(Object.keys(objectInfo)[i] ==="name"){
+      div.append("h2").text(objectInfo[Object.keys(objectInfo)[i]])
+        .style("text-align","center")
+    }
+    else{
+      div.append("p").text(Object.keys(objectInfo)[i]+": "+objectInfo[Object.keys(objectInfo)[i]]);
+    }
+    
   }
 
   div.append("button")

@@ -199,8 +199,8 @@ function segmentCount(start,end){
 }
 
 function selectionPointArray(selectionStart,selectionEnd,data){
-  console.log(selectionStart)
-  console.log(selectionEnd)
+  //console.log(selectionStart)
+  //console.log(selectionEnd)
     let selectionPointArray=[]
     selectionPointArray[0]=firstPoint(data)
     let increment = (selectionEnd-selectionStart)/10
