@@ -148,30 +148,23 @@ document.addEventListener("click", (e) => {
   if(selection){
     var n =parseInt(g.dataset.timeSection);
     console.log("mooooooooooooo",n)
-    if(n==0){
-      console.log("first")
-      d3.select("#screen").remove();
-      d3.select("svg")
+    d3.select("#screen").remove();
+    d3.select("svg")
       const screen = svg.append("g")
       .attr("id", "screen");
+    if(n==0){
+      console.log("first")
+    
 
       selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
       selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
-      previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
-      previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
-        console.log("chungus",previusSelectionStart[previusSelectionStart.length -1])
+      console.log("chungus",previusSelectionStart[previusSelectionStart.length -1])
       console.log("mungus",previusSelectionEnd[previusSelectionEnd.length -1])
     }
     else if(n==count-1){
       console.log("last")
-      d3.select("#screen").remove();
-      d3.select("svg")
-      const screen = svg.append("g")
-      .attr("id", "screen");
       selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
       selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
-      previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
-      previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
       console.log("chungus",previusSelectionStart[previusSelectionStart.length -1])
       console.log("mungus",previusSelectionEnd[previusSelectionEnd.length -1])
       
@@ -180,15 +173,11 @@ document.addEventListener("click", (e) => {
     }
     else{
       console.log("between")
-      d3.select("#screen").remove();
-      d3.select("svg")
-      const screen = svg.append("g")
-      .attr("id", "screen");
       selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,12,n,previusSelectionStart,previusSelectionEnd)
       selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,12,n,previusSelectionStart,previusSelectionEnd)
-      previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
-      previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
     }
+    previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
+    previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
   }
 
   

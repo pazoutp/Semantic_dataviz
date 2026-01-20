@@ -6,7 +6,11 @@
     cursor:pointer;
 }
 
-
+.fade-out {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: 0.3s;
+}
 
 html, body {
   margin: 0;
