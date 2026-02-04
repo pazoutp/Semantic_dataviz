@@ -1,11 +1,14 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,typeCount,typeMap,selectionPointArray,segmentCount,getYearDif, getFirstDecade, getLastDecade, digitCount,searchByName } from './functions.js';
+import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,typeCount,typeMap,selectionPointArray,segmentCount,getYearDif, getFirstDecade, getLastDecade, digitCount,searchByName,orgMap } from './functions.js';
 import {drawData,timeLine,selectionTimeline, selectionDrawData,openWindow} from './draw.js';
 
 // load the data
 const request = new Request("./data.jsonld");
 const response = await fetch(request);
 const jsonFile = await response.json();
+
+export const infoBoxState = { open: false };
+
 
 const timelineData=jsonFile["@graph"];
 console.log(timelineData);
@@ -18,11 +21,11 @@ const history = []
 let selection = false;
 let timeLineHeight= Math.round(windowHeight*(0.9));
 let timeLineHeightStart=0;
-let startPoint = 100; //the pixel the timeline starts on
+let startPoint = 200; //the pixel the timeline starts on
 let endPoint = windowWidth -50; //the pixel the timeline starts on
 let previusSelectionStart=[];
 let previusSelectionEnd=[];
-console.log("typeMap",typeMap(timelineData,timeLineHeight))
+console.log("orgMap",orgMap(timelineData,timeLineHeight))
 /*
 console.log("first point",firstPoint(timelineData))
 console.log("lastpoint",lastPoint(timelineData))
@@ -53,8 +56,11 @@ svg.append("rect")
 .attr("height","100%")
 .attr("fill","#e3e9e1ff");
 
+
 const screen = svg.append("g")
   .attr("id", "screen");
+
+
 
 timeLine(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen);
 drawData(startPoint,endPoint,timeLineHeight,timelineData,screen);
@@ -209,15 +215,116 @@ document.addEventListener("click", (e) => {
 document.addEventListener("dblclick", (e) => {
   const g = e.target.closest("g.data-circle");
   if (!g) return;
+  infoBoxState.open=true;
+   const ellipse =g.querySelector("ellipse");
+   const circle = g.querySelector("circle");
+      if(ellipse ==null){
+        const fill = circle.getAttribute("fill")
+        console.log("hovénko",fill)
+        circle.style.stroke=fill
+        circle.style.strokeWidth="2px"
+      }
+      
+      else{
+        const fill = ellipse.getAttribute("fill")
+        ellipse.style.stroke=fill
+        ellipse.style.strokeWidth="2px"
+      }
+  
+  /*circle.style.stroke = fill;
+  circle.style.strokeWidth = "2px";
+  circle.style.strokeOpacity = "1";
+  circle.style.fillOpacity = "0.5";*/
   
   openWindow(svg,g,timelineData);
+  const allElements = document.querySelectorAll("foreignObject");
+  allElements.forEach(el => console.log(el));
   //console.log(searchByName(g.querySelector("text").textContent,timelineData))
 //g.querySelector("text")
 }
 
+
 )
+//hover
+document.addEventListener("mouseover", (e) => {
+  const g = e.target.closest("g.data-circle");
+  if (!g) return;
+  const ellipse= g.querySelector("ellipse")
+  const circle= g.querySelector("circle")
+  const text= g.querySelector("text")
+  const rect= g.querySelector("rect")
+  const bBox = text.getBBox()
+  //const bBox = g.querySelector("text").getBBox()
+  text.style.fill="white"
+  if(ellipse ==null){
+        const fill = circle.getAttribute("fill")
+        circle.style.stroke=fill
+        circle.style.strokeWidth="2px"
+      }
+      
+  else{
+        const fill = ellipse.getAttribute("fill")
+        ellipse.style.stroke=fill
+        ellipse.style.strokeWidth="2px"
+      }
+  rect.style.visibility="visible"
+     
+  
+})
 
+document.addEventListener("mouseout", (e) => {
+  const g = e.target.closest("g.data-circle");
+  if (!g) return;
+  if (infoBoxState.open==false){
+    g.parentNode.appendChild(g);
+    const ellipse= g.querySelector("ellipse")
+    const circle= g.querySelector("circle")
+    const rect= g.querySelector("rect")
+    const text= g.querySelector("text")
+     if(ellipse ==null){
+        circle.removeAttribute("style")
+      }
+      
+      else{
+        ellipse.removeAttribute("style")
+      }
+      text.removeAttribute("style")
+      rect.removeAttribute("style")
+    }
+  else return;
+})
 
-//test
+/*
+const dataCircle = document.querySelectorAll("g.data-circle");
 
+dataCircle.forEach(group => {
+  group.addEventListener("mouseenter", () => {
+    const ellipse= group.querySelector("ellipse")
+    const circle= group.querySelector("circle")
+     if(ellipse ==null){
+        const fill = circle.getAttribute("fill")
+        circle.style.stroke=fill
+        circle.style.strokeWidth="2px"
+      }
+      
+      else{
+        const fill = ellipse.getAttribute("fill")
+        ellipse.style.stroke=fill
+        ellipse.style.strokeWidth="2px"
+      }
+  });
+
+  group.addEventListener("mouseleave", () => {
+    const ellipse= group.querySelector("ellipse")
+    const circle= group.querySelector("circle")
+     if(ellipse ==null){
+        circle.removeAttribute("style")
+      }
+      
+      else{
+        ellipse.removeAttribute("style")
+      }
+  });
+});
+*/
 

@@ -1,8 +1,13 @@
 .selection:hover{
     stroke:darkblue !important;
+    stroke-width: 4px;
 }
 
 .data-circle{
+    cursor:pointer;
+}
+
+.selection{
     cursor:pointer;
 }
 
@@ -20,5 +25,19 @@ html, body {
 
 svg {
   display: block;   /* removes baseline gap */
+}
+
+.timelineText{
+  font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif
+}
+
+svg text{
+  user-select:none;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+  
+}
+
+.infoBox{
+ font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif 
 }
 

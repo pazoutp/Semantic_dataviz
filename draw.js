@@ -1,12 +1,13 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionPointArray,selectionStart,selectionEnd,pixelSelection,searchByName,typeMap } from './functions.js';
+import { segmentLength, calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionPointArray,orgMap,selectionStart,selectionEnd,pixelSelection,searchByName,typeMap,typeCount,typeArray } from './functions.js';
+import { infoBoxState } from './script.js';
 
 const map = {
   "ITU-T":"red",
-  "JCT-VC":"blue",
-  "ICO/IEC MPEG":"green",
-  "TEST":"purple",
-  "{}":"orange",
+  "JCT-VC":"purple",
+  "ICO/IEC MPEG":"blue",
+  "TEST":"green",
+  "":"orange",
 
 }
 
@@ -19,6 +20,32 @@ function timeLine(startWidth,endWidth,startHeight,endHeight,data,svg){
     .attr("stroke", "black")
     .attr("stroke-width", 2)
     ;
+
+let amountTypes=typeCount(data);
+let segmentHeight=endHeight/amountTypes;
+let array=typeArray(data);
+let startPoint =segmentHeight/2
+console.log(segmentHeight)
+for(let i =0;i<amountTypes;i++){
+  const timeline =svg
+    .append("g");
+
+   timeline.append("line")
+    .attr("x1", startWidth)
+    .attr("y1", segmentHeight*i)
+    .attr("x2", endWidth)
+    .attr("y2",segmentHeight*i)
+    .attr("stroke", "black")
+    .attr("stroke-width", 0.5)
+    .attr("stroke-dasharray","2,4");
+
+  timeline.append("text")
+    .text(array[i])
+    .attr("x", startWidth -20)
+    .attr("y",startPoint + segmentHeight*i)
+    .attr("fill", "black")
+    .attr("text-anchor","end")
+}
 
 for (let i = 0; i < numberOfCircles(data); i++) {
   const timeline =svg
@@ -51,6 +78,7 @@ for (let i = 0; i < numberOfCircles(data)+1; i++) {
     .text(firstPoint(data)+ i*((lastPoint(data)-firstPoint(data))/numberOfCircles(data)) )
     .attr("x", startWidth + i* segmentLength(startWidth,endWidth,data))
     .attr("y",endHeight + 20)
+    .attr("class","timelineText")
     .attr("fill", "black")
     .attr("text-anchor","middle")
 }
@@ -75,15 +103,17 @@ let pointCounter=0;
           return point;
         })
         .attr("cy", function(d){
-          let point =typeMap(data,endHeight)[d.type];
-          if(endCounter % 2 ==0){
-            point = point +20
+          if (Object.keys(d).includes("org")) {
+          let point =orgMap(data,endHeight)[d.org];
+          let segmentHeight = endHeight/typeCount(data)
+          return point-segmentHeight+30,(point - 30)
           }
           else{
-            point = point -20
+          let point =typeMap(data,endHeight)[d.type];
+          let segmentHeight = endHeight/typeCount(data)
+          return getRandomInt(point-segmentHeight+30,(point - 30))
           }
-          return point
-          //return getRandomInt(50,(endHeight - 30))
+          
         })
         .attr("rx", function(d){
           var centerpoint = startWidth+((((d.start+d.end)/2) - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
@@ -91,8 +121,15 @@ let pointCounter=0;
           return centerpoint - edgepoint;
         })
         .attr("ry",30)
-        .attr("fill", d => map[d.org])
-        .attr("opacity",0.3) ;
+        .attr("fill", function(d){
+            if(Object.keys(d).includes("org")){
+              return map[d.org]
+            }
+            else{
+              return "orange"
+            }
+        })
+        .attr("fill-opacity",0.3) ;
 
     g.append("circle")
         
@@ -110,8 +147,10 @@ let pointCounter=0;
           else
             return 30;
           })
-        .attr("fill", d => map[d.org])
-        .attr("opacity",0.5) ;
+        .attr("fill", function(d){
+            return d3.select(this.parentNode).select("ellipse").attr("fill")
+        })
+        .attr("fill-opacity",0.5) ;
 
 
 
@@ -141,25 +180,26 @@ let pointCounter=0;
 
    else{
     g.append("circle")
-        .style("stroke",d => map[d.org])
-        .style("stroke-width",3)
+        .attr("stroke",d => map[d.org])
+        .attr("stroke-width",3)
         .attr("cx",function(d){
           var point = startWidth+((d.start - firstPoint(data))*pixelsPerYear(startWidth,endWidth,data));
           return point;
         })
-        .attr("cy", function(d,i){
-          let point=typeMap(data,endHeight)[d.type]
-          if(pointCounter % 2 ==0){
-            point = point +20
-          }
-          else{
-            point = point -20
-          }
-          return point
-          //return getRandomInt(50,(endHeight - 30))
+        .attr("cy", function(d){
+          let point =typeMap(data,endHeight)[d.type];
+          let segmentHeight = endHeight/typeCount(data)
+          return getRandomInt(point-segmentHeight+30,(point - 30))
         })
         .attr("r",30)
-        .attr("fill", d => map[d.org])
+        .attr("fill", function(d){
+            if(Object.keys(d).includes("org")){
+              return map[d.org]
+            }
+            else{
+              return "orange"
+            }
+        })
         .attr("fill-opacity",0.5) ;
 
 
@@ -190,6 +230,22 @@ let pointCounter=0;
     pointCounter++;
 
    }
+   const bBox = g.select("text").node().getBBox()
+  
+      g.insert("rect", "text")
+        .attr("x", bBox.x -2)
+        .attr("y", bBox.y-2)
+        .attr("rx", 3)
+        .attr("width",bBox.width+4)
+        .attr("height", bBox.height+4)
+        .attr("fill", function(d){
+            if(Object.keys(d).includes("org")){
+              return map[d.org]
+            }
+            else{
+              return "orange"
+            }})
+        .attr("visibility", "hidden");
   }
         )
 }
@@ -204,6 +260,31 @@ function selectionTimeline(startWidth,endWidth,startHeight,endHeight,data,svg,ci
     .attr("stroke", "black")
     .attr("stroke-width", 2)
     ;
+let amountTypes=typeCount(data);
+let segmentHeight=endHeight/amountTypes;
+let array=typeArray(data);
+let startPoint =segmentHeight/2
+console.log(segmentHeight)
+for(let i =0;i<amountTypes;i++){
+  const timeline =svg
+    .append("g");
+
+   timeline.append("line")
+    .attr("x1", startWidth)
+    .attr("y1", segmentHeight*i)
+    .attr("x2", endWidth)
+    .attr("y2",segmentHeight*i)
+    .attr("stroke", "black")
+    .attr("stroke-width", 0.5)
+    .attr("stroke-dasharray","2,4");
+
+  timeline.append("text")
+    .text(array[i])
+    .attr("x", startWidth -20)
+    .attr("y",startPoint + segmentHeight*i)
+    .attr("fill", "black")
+    .attr("text-anchor","end")
+}
 
 for (let i = 0; i < circleAmount; i++) {
   const timeline =svg
@@ -236,6 +317,7 @@ for (let i = 0; i < circleAmount+1; i++) {
     .text(selectionPointArray(selectionStart(data,n,previusSelectionStart,previusSelectionEnd),selectionEnd(data,n,previusSelectionStart,previusSelectionEnd),data)[i])
     .attr("x", startWidth + i* ((endWidth-startWidth)/circleAmount))
     .attr("y",endHeight + 20)
+    .attr("class","timelineText")
     .attr("fill", "black")
     .attr("text-anchor","middle")
 }
@@ -263,16 +345,21 @@ var circle = svg.selectAll(".data-circle")
         })
         .attr("cy", function(d){
           let point =typeMap(data,endHeight)[d.type];
-          return point
-          //return getRandomInt(50,(endHeight - 30))
+          let segmentHeight = endHeight/typeCount(data)
+          return getRandomInt(point-segmentHeight+30,(point - 30))
         })
         .attr("rx", function(d){
-          
           return (endPoint-startPoint)/2;
         })
         .attr("ry",30)
-        .attr("fill", d => map[d.org])
-        .attr("opacity",0.3) ;
+        .attr("fill", function(d){
+            if(Object.keys(d).includes("org")){
+              return map[d.org]
+            }
+            else{
+              return "orange"
+            }})
+        .attr("fill-opacity",0.3) ;
           
         }
 
@@ -287,10 +374,15 @@ var circle = svg.selectAll(".data-circle")
         
         })
         .attr("cy", function(d){
-          let point =typeMap(data,endHeight)[d.type];
-          console.log(point)
-          return point
-          //return getRandomInt(50,(endHeight - 30))
+           if(!(d3.select(this.parentNode).select("ellipse")).empty()){
+            return d3.select(this.parentNode).select("ellipse").attr("cy");
+          }
+          else{
+           let point =typeMap(data,endHeight)[d.type];
+          let segmentHeight = endHeight/typeCount(data)
+          return getRandomInt(point-segmentHeight+30,(point - 30))
+          } 
+          
         })
         .attr("r",function(d) {
           if(!(d3.select(this.parentNode).select("ellipse")).empty()){
@@ -303,8 +395,14 @@ var circle = svg.selectAll(".data-circle")
           else return 30;
           }
           )
-        .attr("fill", d => map[d.org])
-        .attr("opacity",0.5) ;
+        .attr("fill", function(d){
+            if(Object.keys(d).includes("org")){
+              return map[d.org]
+            }
+            else{
+              return "orange"
+            }})
+        .attr("fill-opacity",0.5) ;
 
 
 
@@ -329,6 +427,23 @@ var circle = svg.selectAll(".data-circle")
         
         .attr("fill", "black")
         .attr("text-anchor","middle");
+      
+    const bBox = g.select("text").node().getBBox()
+  
+      g.insert("rect", "text")
+        .attr("x", bBox.x -2)
+        .attr("y", bBox.y-2)
+        .attr("rx", 3)
+        .attr("width",bBox.width+4)
+        .attr("height", bBox.height+4)
+        .attr("fill", function(d){
+            if(Object.keys(d).includes("org")){
+              return map[d.org]
+            }
+            else{
+              return "orange"
+            }})
+        .attr("visibility", "hidden");
     })
 
 }
@@ -339,19 +454,21 @@ function openWindow(svg,g,data){
   const boxHeight = 250;
   const textEl = g.querySelector("text");
   const objectInfo= searchByName(textEl.textContent,data)
-  let circleCenterX = g.querySelector("circle").getAttribute("cx");
-  let circleCenterY = g.querySelector("circle").getAttribute("cy");
-  let circleR = g.querySelector("circle").getAttribute("r")
+  console.log(textEl.textContent)
+  let circleCenterX = parseInt(g.querySelector("circle").getAttribute("cx"));
+  let circleCenterY = parseInt(g.querySelector("circle").getAttribute("cy"));
+  let circleR = parseInt(g.querySelector("circle").getAttribute("r"))
   const skr = d3.select(".data-circle")
   const infoWindow = svg.append("foreignObject")
   .style("overflow-y", "auto")
   .attr("x", circleCenterX - boxWidth/2)
   .attr("y",function(d){
+    console.log("hovno",circleCenterY)
     let y = circleCenterY - boxHeight - circleR -20
     if(y<0){
-      y = circleCenterY + boxHeight + circleR+20
+      y= circleCenterY + circleR+20
     }
-    return y;
+    return y
   } )
   .attr("class","infoBox")
   .attr("width", boxWidth)
@@ -382,8 +499,25 @@ function openWindow(svg,g,data){
 
   div.append("button")
     .text("close")
-    .on("click", () => infoWindow.remove());
-
+    .on("click", function(event){
+      infoWindow.remove()
+      const ellipse =g.querySelector("ellipse");
+      const circle = g.querySelector("circle");
+      const text = g.querySelector("text");
+      const rect=g.querySelector("rect");
+      if(ellipse ==null){
+        circle.removeAttribute("style");
+      }
+      
+      else{
+        ellipse.removeAttribute("style");
+      }
+      text.removeAttribute("style")
+      rect.removeAttribute("style")
+      infoBoxState.open=false;
+    }
+    );
+    
 }
 
 

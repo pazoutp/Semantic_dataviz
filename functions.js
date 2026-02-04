@@ -324,12 +324,51 @@ function typeMap(data,timeLineHeight){
   let map={}
   let count=typeCount(data)
   let array=typeArray(data)
-  let startPoint=timeLineHeight/(2*count)
   let segmentLength=timeLineHeight/count
-  for (let i=0;i<count;i++){
-    map[array[i]]=startPoint+i*segmentLength;
+  for (let i=1;i<count+1;i++){
+    map[array[i-1]]=i*segmentLength;
   }
   return map
 }
 
-export { segmentLength,calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,segmentCount,getYearDif,getFirstDecade,getLastDecade,digitCount,selectionPointArray,pixelSelection,searchByName,typeCount,typeMap};
+function orgCount(data){
+  let values=[]
+  let count=0
+  for(let item of data){
+    if (!(values.includes(item.org))){
+      if (Object.keys(item).includes("org")){
+        values.push(item.org);
+        count++;
+      }
+      
+    }
+  }
+  return count
+}
+
+function orgArray(data){
+  let values=[]
+  for(let item of data){
+    if (!(values.includes(item.org))){
+      values.push(item.org);
+    }
+  }
+  return values
+}
+
+function orgMap(data,timeLineHeight){
+  let map={}
+  let count=orgCount(data)
+  let array=orgArray(data)
+  let amountTypes=typeCount(data)
+  let segmentLength=(timeLineHeight/amountTypes)/count
+  for (let i=1;i<count+1;i++){
+    map[array[i-1]]=i*segmentLength;
+  }
+  return map
+}
+
+
+
+
+export { segmentLength,calculateStarterPoint,numberOfCircles,firstPoint,lastPoint,pixelsPerYear,getRandomInt,selectionEnd,selectionStart,segmentCount,getYearDif,getFirstDecade,getLastDecade,digitCount,selectionPointArray,pixelSelection,searchByName,typeCount,typeMap,typeArray,orgMap};

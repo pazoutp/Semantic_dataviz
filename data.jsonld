@@ -35,7 +35,7 @@
       "name": "H.262",
       "start": 1995,
       "end": 2002,
-      "org": ["ITU-T", "JCT-VC"],
+      "org": "JCT-VC",
       "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
     },
     {
@@ -53,8 +53,8 @@
       "name": "H.264",
       "start": 2003, 
       "end": 2012,
-      "org": ["ITU-T", "JCT-VC"],
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "org": "JCT-VC",
+      "description":""
     },
     {
       "@id": "/H_265",
@@ -62,8 +62,8 @@
       "name": "H.265",
       "start": 2013,
       "end": 2016,
-      "org": ["ITU-T", "JCT-VC"],
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "org": "JCT-VC",
+      "description":""
     },
     {
       "@id": "/H_266",
@@ -71,8 +71,8 @@
       "name": "H.266",
       "start": 2017,
       "end": 2024,
-      "org": ["ITU-T", "JCT-VC"],
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "org": "JCT-VC",
+      "description":""
     },
     {
       "@id": "/MPEG1_Part_1",
@@ -81,7 +81,7 @@
       "start": 1993,
       "end": 1994,
       "org": "ICO/IEC MPEG",
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "description":""
     },
     {
       "@id": "/MPEG2_Part_2",
@@ -89,8 +89,8 @@
       "name": "MPEG-2 Part 2",
       "start": 1995,
       "end": 2002,
-      "org": ["JCT-VC", "ICO/IEC MPEG"],
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "org": "JCT-VC",
+      "description":""
     },
     {
       "@id": "/MPEG4_Part_2",
@@ -99,7 +99,7 @@
       "start": 1999,
       "end": 2002,
       "org": "ICO/IEC MPEG",
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "description":""
     },
     {
       "@id": "/MPEG4_AVC",
@@ -107,8 +107,8 @@
       "name": "MPEG-4 AVC",
       "start": 2003,
       "end": 2012,
-      "org": ["JCT-VC", "ICO/IEC MPEG"],
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "org": "JCT-VC",
+      "description":""
     },
     {
       "@id": "/MPEGH_HEVC",
@@ -116,8 +116,8 @@
       "name": "MPEG-H HEVC",
       "start": 2013,
       "end": 2016,
-      "org": ["JCT-VC", "ICO/IEC MPEG"],
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "org": "JCT-VC",
+      "description":""
       
     },
     {
@@ -126,64 +126,117 @@
       "name": "MPEG-I Part 3",
       "start": 2017,
       "end": 2024,
-      "org": ["JCT-VC", "ICO/IEC MPEG"],
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "org": "JCT-VC",
+      "description":""
     },
     {
       "@id": "/first_photo",
-      "name": "First Photograph taken",
+      "name": "The Photograph",
       "type":"history",
       "start": 1826,
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "description":""
     }
     ,
     {
       "@id": "/first_movie",
-      "name": "First Movie Screening",
+      "name": "Movie Screening",
       "type":"history",
       "start": 1896,
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "description":""
     },
     {
       "@id": "/first_movie_sound",
       "type":"history",
-      "name": "First Movie With Sound",
+      "name": "Movie With Sound",
       "start": 1927,
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "description":""
     }
     ,
     {
       "@id": "/tv_broadcast",
       "type":"history",
-      "name": "First TV BroadCast",
+      "name": "TV BroadCast",
       "start": 1936,
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "description":""
     },
     {
       "@id": "/first_PC",
       "type":"history",
-      "name": "First Personal Computer the APPLE II",
+      "name": "APPLE II",
       "start": 1972,
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "description":""
     },
     {
       "@id": "/WWW",
       "type":"history",
-      "name": "WWW goes public",
+      "name": "WWW",
       "start": 1991,
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "description":""
     }
-    ,{
-      "@id": "/test",
-      "type":"test",
-      "name": "test",
-      "start": 2004,
-      "org": "TEST",
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    ,
+    {
+      "@id": "/shannonFano",
+      "type":"Compression",
+      "name": "Shannon-Fano",
+      "start": 1948,
+      "description":"Entropy based compression algorithm succeeded and replaced by more efficient Huffman encoding"
+    },
+      {
+      "@id": "/huffman",
+      "type":"Compression",
+      "name": "Huffman",
+      "start": 1952,
+      "description":"Entropy based compression algorithm with better compression rates than Shannon Fano"
+    },
+    {
+      "@id": "/rle",
+      "type":"Compression",
+      "name": "RLE",
+      "start": 1967,
+      "description":"Compression algorithm used for compressing data through replacing the occurances of of the same character by the count of this occurance and the character."
+    },
+    {
+      "@id": "/dct",
+      "type":"Compression",
+      "name": "DCT",
+      "start": 1977,
+      "description":"Discrete Cosine Transform is an algorithm developed by Nasir Ahmed used in compression algorithms such as JPEG or MP3 to transform the original signal into combinations of the cosine function."
+    },
+    {
+      "@id": "/lzw",
+      "type":"Compression",
+      "name": "LZW",
+      "start": 1984,
+      "description":"Lempel-Ziw-Welch algorithm was developed by Terry Welch and it is a dictionary based compression algorithm. It was one of the first algorithms to be widely used compression algorthims for PCs."
+    },
+    {
+      "@id": "/gif",
+      "type":"Other",
+      "name": "GIF",
+      "start": 1987,
+      "description":"GIF was developed by Compuserve and is a dictionary based lossless algorithm and is still used today, though in limited scenarios as it has limititions such as supporting only 256 different colors."
+    },
+    {
+      "@id": "/png",
+      "type":"Other",
+      "name": "PNG",
+      "start": 1996,
+      "description":"PNG was developed as a free alternative to GIF, as GIF was licensed. It is a lossless dictionary based algorithm. It has a transparency layer and supports a large color depth."
+    },
+    {
+      "@id": "/jpg",
+      "type":"Other",
+      "name": "JPEG",
+      "start": 1993,
+      "description":"Created by the JPEG-group it uses DCT and enables large irretrievable compression rates (lossy). Using the eyes higher sensitivity of luminescence than color to delete irrelevant information for the human eye."
+    },
+    {
+      "@id": "/mp3",
+      "type":"Other",
+      "name": "MP3",
+      "start": 1993,
+      "description":"MP3 is an audio format based on DCT developed as part of MPEG-1 by the Fraunhofer Institute like JPEG it uses the ears incapability of hearing sound at certain frequency and deletes information not perceivable to humans."
     }
-  
-
-
     
   ]
 }
