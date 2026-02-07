@@ -340,7 +340,6 @@ var circle = svg.selectAll(".data-circle")
         g.append("ellipse")
         .attr("cx",function(d){
           let point = (startPoint+endPoint)/2;
-          console.log("point",point)
           return point;
         })
         .attr("cy", function(d){
@@ -463,7 +462,7 @@ function openWindow(svg,g,data){
   .style("overflow-y", "auto")
   .attr("x", circleCenterX - boxWidth/2)
   .attr("y",function(d){
-    console.log("hovno",circleCenterY)
+    console.log("1111111")
     let y = circleCenterY - boxHeight - circleR -20
     if(y<0){
       y= circleCenterY + circleR+20
@@ -473,7 +472,7 @@ function openWindow(svg,g,data){
   .attr("class","infoBox")
   .attr("width", boxWidth)
   .attr("height", boxHeight);
-  
+  console.log("22222222")
   const div =infoWindow.append("xhtml:div")
   .style("width", "100%")
   .style("height", "100%")
@@ -484,7 +483,7 @@ function openWindow(svg,g,data){
   .style("padding", "8px")
   .style("overflow-wrap", "anywhere")
   .style("word-break", "break-word")
-  .style("overflow-y", "auto")
+  .style("overflow-y", "auto");
 
   for (let i=2;i<Object.keys(objectInfo).length;i++){
     if(Object.keys(objectInfo)[i] ==="name"){
@@ -496,7 +495,7 @@ function openWindow(svg,g,data){
     }
     
   }
-
+  console.log("333333")
   div.append("button")
     .text("close")
     .on("click", function(event){

@@ -41,3 +41,18 @@ svg text{
  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif 
 }
 
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+
+.backButton{
+  position:fixed;
+  visibility:hidden;
+  top:10px;
+  left: 10px;
+}
+

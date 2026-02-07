@@ -94,15 +94,15 @@
     },
     {
       "@id": "/first_photo",
-      "name": "The Photograph",
       "type":"history",
+      "name": "The Photograph",
       "start": 1826,
       "description":""
     },
     {
       "@id": "/first_movie",
-      "name": "Movie Screening",
       "type":"history",
+      "name": "Movie Screening",
       "start": 1896,
       "description":""
     },

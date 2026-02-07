@@ -46,7 +46,7 @@ console.log("exponent",exponent)
 
 
 
-const svg= d3.select("svg")
+let svg= d3.select("svg")
 .attr("width",windowWidth)
 .attr("height",windowHeight);
 
@@ -88,7 +88,8 @@ const screen = svg.append("g")
 
 timeLine(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen);
 drawData(startPoint,endPoint,timeLineHeight,timelineData,screen);
-history.push(svg.node().outerHTML);
+const clone = svg.node().cloneNode(true);
+history.push(clone);
 /*
 -------------------------
 -------------------------
@@ -168,13 +169,15 @@ document.addEventListener("keydown", (event) => {
 
 
 
-
+//zoom
 
 document.addEventListener("click", (e) => {
   const count = document.getElementsByClassName("selection").length;
   const g = e.target.closest("circle.selection");
   if (!g) return;
-  
+    //making button for going back visible
+    const button =document.querySelector(".backButton");
+    button.style.visibility="visible";
     var n =parseInt(g.dataset.timeSection);
     console.log("mooooooooooooo",n)
     const thesvg=d3.select("svg");
@@ -208,6 +211,8 @@ document.addEventListener("click", (e) => {
     }
     previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
     previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
+    const clone = svg.node().cloneNode(true);
+    history.push(clone);
     oldscreen.transition()
       .duration(100)
       .style("opacity,0")
@@ -217,11 +222,11 @@ document.addEventListener("click", (e) => {
   .style("opacity", 1)
   .on("end", () => screen.attr("id", "screen"));
   
+  
 
   
   
 });
-
 
 //code to pop previous saved svg/html dom
 
@@ -243,7 +248,6 @@ document.addEventListener("dblclick", (e) => {
    const circle = g.querySelector("circle");
       if(ellipse ==null){
         const fill = circle.getAttribute("fill")
-        console.log("hovénko",fill)
         circle.style.stroke=fill
         circle.style.strokeWidth="2px"
       }
@@ -316,6 +320,23 @@ document.addEventListener("mouseout", (e) => {
     }
   else return;
 })
+
+export function goBack(){
+  previusSelectionEnd.pop()
+  previusSelectionStart.pop()
+  //history.pop()
+  const previous = history.pop();
+    if (previous) {
+      svg.node().replaceWith(previous.cloneNode(true));
+      svg = d3.select("svg"); // re-select
+
+    }
+    if(history.length==1){
+      const button =document.querySelector(".backButton");
+      button.style.visibility="hidden";
+    }
+}
+window.goBack=goBack
 
 
 
