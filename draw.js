@@ -4,7 +4,7 @@ import { infoBoxState } from './script.js';
 
 const map = {
   "ITU-T":"red",
-  "JCT-VC":"purple",
+  "JCT-VC":"url(#pattern)",
   "ICO/IEC MPEG":"blue",
   "TEST":"green",
   "":"orange",

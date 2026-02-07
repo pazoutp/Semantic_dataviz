@@ -46,7 +46,7 @@ console.log("exponent",exponent)
 
 
 
-var svg= d3.select("svg")
+const svg= d3.select("svg")
 .attr("width",windowWidth)
 .attr("height",windowHeight);
 
@@ -56,7 +56,31 @@ svg.append("rect")
 .attr("height","100%")
 .attr("fill","#e3e9e1ff");
 
-
+const pattern =svg.append("pattern")
+  .attr("id","pattern")
+  .attr("width",10)
+  .attr("height",10)
+  .attr("patternUnits","userSpaceOnUse")
+  .attr("patternTransform","rotate(45)");
+  pattern.append("rect")
+  .attr("width",10)
+  .attr("height",100)
+  .attr("fill","blue");
+pattern.append("rect")
+  .attr("width",5)
+  .attr("height",100)
+  .attr("fill","red")
+/*  
+pattern.append("rect")
+  .attr("x",2)
+  .attr("width",2)
+  .attr("height",100)
+  .attr("fill","blue");
+pattern.append("rect")
+  .attr("x",7)
+  .attr("width",2)
+  .attr("height",100)
+  .attr("fill","red")*/
 const screen = svg.append("g")
   .attr("id", "screen");
 
@@ -148,10 +172,9 @@ document.addEventListener("keydown", (event) => {
 
 document.addEventListener("click", (e) => {
   const count = document.getElementsByClassName("selection").length;
-  console.log("chungusamongus",count);
   const g = e.target.closest("circle.selection");
   if (!g) return;
-  if(selection){
+  
     var n =parseInt(g.dataset.timeSection);
     console.log("mooooooooooooo",n)
     const thesvg=d3.select("svg");
@@ -193,7 +216,7 @@ document.addEventListener("click", (e) => {
   .duration(750)
   .style("opacity", 1)
   .on("end", () => screen.attr("id", "screen"));
-  }
+  
 
   
   
@@ -294,37 +317,5 @@ document.addEventListener("mouseout", (e) => {
   else return;
 })
 
-/*
-const dataCircle = document.querySelectorAll("g.data-circle");
 
-dataCircle.forEach(group => {
-  group.addEventListener("mouseenter", () => {
-    const ellipse= group.querySelector("ellipse")
-    const circle= group.querySelector("circle")
-     if(ellipse ==null){
-        const fill = circle.getAttribute("fill")
-        circle.style.stroke=fill
-        circle.style.strokeWidth="2px"
-      }
-      
-      else{
-        const fill = ellipse.getAttribute("fill")
-        ellipse.style.stroke=fill
-        ellipse.style.strokeWidth="2px"
-      }
-  });
-
-  group.addEventListener("mouseleave", () => {
-    const ellipse= group.querySelector("ellipse")
-    const circle= group.querySelector("circle")
-     if(ellipse ==null){
-        circle.removeAttribute("style")
-      }
-      
-      else{
-        ellipse.removeAttribute("style")
-      }
-  });
-});
-*/
 

@@ -32,7 +32,7 @@
     {
       "@id": "/H_262",
       "type":"video",
-      "name": "H.262",
+      "name": "H.262/MPEG2-Part 2",
       "start": 1995,
       "end": 2002,
       "org": "JCT-VC",
@@ -50,7 +50,7 @@
     {
       "@id": "/H_264",
       "type":"video",
-      "name": "H.264",
+      "name": "H.264/MPEG4-Part AVC",
       "start": 2003, 
       "end": 2012,
       "org": "JCT-VC",
@@ -59,7 +59,7 @@
     {
       "@id": "/H_265",
       "type":"video",
-      "name": "H.265",
+      "name": "H.265/MPEG-H HEVC",
       "start": 2013,
       "end": 2016,
       "org": "JCT-VC",
@@ -68,7 +68,7 @@
     {
       "@id": "/H_266",
       "type":"video",
-      "name": "H.266",
+      "name": "H.266/MPEG-I Part 3",
       "start": 2017,
       "end": 2024,
       "org": "JCT-VC",
@@ -84,15 +84,6 @@
       "description":""
     },
     {
-      "@id": "/MPEG2_Part_2",
-      "type":"video",
-      "name": "MPEG-2 Part 2",
-      "start": 1995,
-      "end": 2002,
-      "org": "JCT-VC",
-      "description":""
-    },
-    {
       "@id": "/MPEG4_Part_2",
       "type":"video",
       "name": "MPEG-4 Part 2",
@@ -102,41 +93,12 @@
       "description":""
     },
     {
-      "@id": "/MPEG4_AVC",
-      "type":"video",
-      "name": "MPEG-4 AVC",
-      "start": 2003,
-      "end": 2012,
-      "org": "JCT-VC",
-      "description":""
-    },
-    {
-      "@id": "/MPEGH_HEVC",
-      "type":"video",
-      "name": "MPEG-H HEVC",
-      "start": 2013,
-      "end": 2016,
-      "org": "JCT-VC",
-      "description":""
-      
-    },
-    {
-      "@id": "/MPEGI_Part_3",
-      "type":"video",
-      "name": "MPEG-I Part 3",
-      "start": 2017,
-      "end": 2024,
-      "org": "JCT-VC",
-      "description":""
-    },
-    {
       "@id": "/first_photo",
       "name": "The Photograph",
       "type":"history",
       "start": 1826,
       "description":""
-    }
-    ,
+    },
     {
       "@id": "/first_movie",
       "name": "Movie Screening",
