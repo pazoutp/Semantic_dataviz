@@ -172,37 +172,31 @@ document.addEventListener("keydown", (event) => {
 //zoom
 
 document.addEventListener("click", (e) => {
-  const count = document.getElementsByClassName("selection").length;
+  //const count = document.getElementsByClassName("selection").length;
+  const count = svg.selectAll(".selection").size();
   const g = e.target.closest("circle.selection");
   if (!g) return;
     //making button for going back visible
     const button =document.querySelector(".backButton");
     button.style.visibility="visible";
     var n =parseInt(g.dataset.timeSection);
-    console.log("mooooooooooooo",n)
     const thesvg=d3.select("svg");
     const oldscreen =d3.select("#screen")
     const screen = svg.append("g")
       .attr("id", "screen-next")
       .style("opacity",0);
+    console.log("end",previusSelectionEnd)
+    console.log("start",previusSelectionStart)
+    console.log(count)
     if(n==0){
       console.log("first")
-    
-
       selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
       selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
-      console.log("chungus",previusSelectionStart[previusSelectionStart.length -1])
-      console.log("mungus",previusSelectionEnd[previusSelectionEnd.length -1])
     }
     else if(n==count-1){
       console.log("last")
       selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
       selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
-      console.log("chungus",previusSelectionStart[previusSelectionStart.length -1])
-      console.log("mungus",previusSelectionEnd[previusSelectionEnd.length -1])
-      
-
-
     }
     else{
       console.log("between")
@@ -211,8 +205,6 @@ document.addEventListener("click", (e) => {
     }
     previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
     previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
-    const clone = svg.node().cloneNode(true);
-    history.push(clone);
     oldscreen.transition()
       .duration(100)
       .style("opacity,0")
@@ -220,26 +212,12 @@ document.addEventListener("click", (e) => {
     screen.transition()
   .duration(750)
   .style("opacity", 1)
-  .on("end", () => screen.attr("id", "screen"));
-  
-  
-
-  
-  
+  .on("end", () => screen.attr("id", "screen"));  
+    const clone = svg.node().cloneNode(true);
+    history.push(clone);
 });
 
-//code to pop previous saved svg/html dom
-
-     /* setTimeout(() => {
-    const previous = history.pop();
-    if (previous) {
-        svg.node().outerHTML = previous;
-        svg = d3.select("svg"); // reselect the new SVG
-    }
-    console.log("Original SVG restored after 3 seconds");
-}, 3000);
-*/
-
+//infobox
 document.addEventListener("dblclick", (e) => {
   const g = e.target.closest("g.data-circle");
   if (!g) return;
@@ -257,11 +235,6 @@ document.addEventListener("dblclick", (e) => {
         ellipse.style.stroke=fill
         ellipse.style.strokeWidth="2px"
       }
-  
-  /*circle.style.stroke = fill;
-  circle.style.strokeWidth = "2px";
-  circle.style.strokeOpacity = "1";
-  circle.style.fillOpacity = "0.5";*/
   
   openWindow(svg,g,timelineData);
   const allElements = document.querySelectorAll("foreignObject");
@@ -298,7 +271,7 @@ document.addEventListener("mouseover", (e) => {
      
   
 })
-
+//hover out
 document.addEventListener("mouseout", (e) => {
   const g = e.target.closest("g.data-circle");
   if (!g) return;
@@ -321,15 +294,16 @@ document.addEventListener("mouseout", (e) => {
   else return;
 })
 
+
+//go back button
 export function goBack(){
   previusSelectionEnd.pop()
   previusSelectionStart.pop()
-  //history.pop()
   const previous = history.pop();
+  console.log(screen)
     if (previous) {
       svg.node().replaceWith(previous.cloneNode(true));
-      svg = d3.select("svg"); // re-select
-
+      svg = d3.select("svg"); 
     }
     if(history.length==1){
       const button =document.querySelector(".backButton");

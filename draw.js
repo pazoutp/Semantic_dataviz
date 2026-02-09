@@ -491,7 +491,15 @@ function openWindow(svg,g,data){
         .style("text-align","center")
     }
     else{
-      div.append("p").text(Object.keys(objectInfo)[i]+": "+objectInfo[Object.keys(objectInfo)[i]]);
+      const p = div.append("p")
+      p.append("b")
+        .text(Object.keys(objectInfo)[i]+": ");
+      p.append("span")
+        .text(objectInfo[Object.keys(objectInfo)[i]]);
+
+
+      //div.append("p").text(Object.keys(objectInfo)[i]+": "+objectInfo[Object.keys(objectInfo)[i]]);
+      
     }
     
   }

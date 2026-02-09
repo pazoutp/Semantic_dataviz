@@ -97,21 +97,21 @@
       "type":"history",
       "name": "The Photograph",
       "start": 1826,
-      "description":""
+      "description":"The invention of the Photograph by the French inventor Niépce. He used a camera obscura fitted with a pewter plate and by exposing it on the sunlight for a few hours the first photograph was made."
     },
     {
       "@id": "/first_movie",
       "type":"history",
       "name": "Movie Screening",
       "start": 1896,
-      "description":""
+      "description":"The first movie screening was done by the Lúmiere brothers in Paris, using their invention of the cinematographe."
     },
     {
       "@id": "/first_movie_sound",
       "type":"history",
       "name": "Movie With Sound",
       "start": 1927,
-      "description":""
+      "description":"The Jazz Singer was the first movie to use both video and audio."
     }
     ,
     {
@@ -119,21 +119,36 @@
       "type":"history",
       "name": "TV BroadCast",
       "start": 1936,
-      "description":""
+      "description":"The BBC started the first regular TV Broadcast."
+    },
+    {
+      "@id": "/VTR",
+      "type":"history",
+      "name": "VTR",
+      "start": 1956,
+      "description":"The video tape recorder was developed and en- abled cheaper and more practical ways to distribute videos."
     },
     {
       "@id": "/first_PC",
       "type":"history",
       "name": "APPLE II",
       "start": 1972,
-      "description":""
+      "description":"The Apple II computer was developed in 1977, it was one of the first affordable PCs to enter the market."
     },
     {
       "@id": "/WWW",
       "type":"history",
       "name": "WWW",
-      "start": 1991,
-      "description":""
+      "start": 1993,
+      "description":"The World Wide Web was created in 1989 by Tim Berners Lee at CERN and enabled easier communication between personal Computers. In 1993 CERN opened the WWW standard for open use to the rest of the world."
+    }
+    ,
+    {
+      "@id": "/youtube",
+      "type":"history",
+      "name": "Youtube",
+      "start": 2005,
+      "description":"One of the biggest video sharing platforms was created in 2005, now used by over 2 billion people daily."
     }
     ,
     {
@@ -155,7 +170,7 @@
       "type":"Compression",
       "name": "RLE",
       "start": 1967,
-      "description":"Compression algorithm used for compressing data through replacing the occurances of of the same character by the count of this occurance and the character."
+      "description":"Run Length encoding is a compression algorithm used for compressing data through replacing the occurances of of the same character by the count of this occurance and the character."
     },
     {
       "@id": "/dct",
