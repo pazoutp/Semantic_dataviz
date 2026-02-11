@@ -56,7 +56,7 @@ SVG-based visual elements, and responsive web design techniques.
 │   |── draw.js  D3 visualization logic
 │	└── functions.js Helper Functions for the draw.js visualization logic
 ├── /data
-│   └── data.jsonld / .csv   Input data files
+│   └── data.jsonld  Input data files
 │
 │
 └── README.txt         Project documentation
@@ -68,7 +68,7 @@ SVG-based visual elements, and responsive web design techniques.
 To run the project, you need:
 
 * Modern web browser (Chrome, Firefox, Edge, Safari)
-* Local web server (recommended)
+* Local web server
 
 Example:
 
@@ -78,7 +78,7 @@ Example:
 7. How to Run the Project
 
 ---
-Local server (recommended):
+Local server:
 
 1. Open terminal in the project folder.
 
