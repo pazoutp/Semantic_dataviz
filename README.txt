@@ -87,7 +87,7 @@ Local server:
 Press Go Live in VS-Code using the live server extension
 
 3. Open browser and go to:
-   http://localhost:8000
+   http://localhost:5500 or http://127.0.0.1:5500/
 
 4. Features
 
