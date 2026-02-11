@@ -16,7 +16,7 @@
       "type":"video",
       "name": "H.120",
       "start": 1984,
-      "end": 1987,
+      "end": 1988,
       "org": "ITU-T",
       "description":"Wikitext je "
     },
@@ -25,7 +25,7 @@
       "type":"video",
       "name": "H.261",
       "start": 1988,
-      "end": 1994,
+      "end": 1995,
       "org": "ITU-T",
       "description":""
     },
@@ -34,7 +34,7 @@
       "type":"video",
       "name": "H.262/MPEG2-Part 2",
       "start": 1995,
-      "end": 2002,
+      "end": 2003,
       "org": "JCT-VC",
       "description":""
     },
@@ -52,7 +52,7 @@
       "type":"video",
       "name": "H.264/MPEG4-Part AVC",
       "start": 2003, 
-      "end": 2012,
+      "end": 2013,
       "org": "JCT-VC",
       "description":""
     },
@@ -61,7 +61,7 @@
       "type":"video",
       "name": "H.265/MPEG-H HEVC",
       "start": 2013,
-      "end": 2016,
+      "end": 2017,
       "org": "JCT-VC",
       "description":""
     },
@@ -79,7 +79,7 @@
       "type":"video",
       "name": "MPEG-1 Part 1",
       "start": 1993,
-      "end": 1994,
+      "end": 1995,
       "org": "ICO/IEC MPEG",
       "description":""
     },
@@ -88,7 +88,7 @@
       "type":"video",
       "name": "MPEG-4 Part 2",
       "start": 1999,
-      "end": 2002,
+      "end": 2003,
       "org": "ICO/IEC MPEG",
       "description":""
     },
