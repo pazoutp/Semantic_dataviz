@@ -107,7 +107,7 @@ Press Go Live in VS-Code using the live server extension
 Custom dataset for the history of video compression
 
 Author: [Patrik Pažout]
-Gitlab repository: [Link if available]
+Gitlab repository: https://gitlab.hrz.tu-chemnitz.de/papa302e-at-tu-dresden.de/ba_pazout
 
 ---
 
