@@ -170,9 +170,9 @@ function selectionStart(data,n,previusSelectionStart,previusSelectionEnd){
   //console.log("previousStartLength",previousStartLength)
   //console.log("selectionArrayStart",selectionArrayStart)
   if(previousStartLength === 0){
-      //console.log("1 -----------------")
+      console.log("1 -----------------",n)
       let startSelection = start + (((lastPoint(data)-start) /numberOfCircles(data))* n)
-      //console.log(startSelection)
+      console.log("option 0",startSelection)
       return startSelection
   }
   else{
@@ -186,7 +186,7 @@ function selectionStart(data,n,previusSelectionStart,previusSelectionEnd){
     //console.log("2 -----------------")
     //console.log("selectionArrayEnd",previusSelectionEnd[previusSelectionEnd.length -1])
       //not sure musim domyslet
-    //console.log(startSelection)
+    console.log("option 1",startSelection)
     return startSelection
 }
 

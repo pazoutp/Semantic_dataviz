@@ -17,7 +17,8 @@ const windowHeight=window.innerHeight;
 const windowWidth=window.innerWidth;
 
 
-const history = []
+const history = [];
+const countHistory=[];
 let selection = false;
 let timeLineHeight= Math.round(windowHeight*(0.9));
 let timeLineHeightStart=0;
@@ -25,6 +26,7 @@ let startPoint = 200; //the pixel the timeline starts on
 let endPoint = windowWidth -50; //the pixel the timeline starts on
 let previusSelectionStart=[];
 let previusSelectionEnd=[];
+let step=0;
 console.log("orgMap",orgMap(timelineData,timeLineHeight))
 /*
 console.log("first point",firstPoint(timelineData))
@@ -88,8 +90,8 @@ const screen = svg.append("g")
 
 timeLine(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen);
 drawData(startPoint,endPoint,timeLineHeight,timelineData,screen);
-const clone = svg.node().cloneNode(true);
-history.push(clone);
+//const clone = svg.node().cloneNode(true);
+//history.push(clone);
 /*
 -------------------------
 -------------------------
@@ -146,36 +148,18 @@ function mouseUp() {
   activeG = null;
 }
 
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Shift") {
-    if (selection == false){
-      document.querySelectorAll(".selection").forEach(el => {
-      el.style.stroke = "white";
-      el.style.strokeWidth = 4;});
-      selection=true;
-    }
-    else{
-      document.querySelectorAll(".selection").forEach(el => {
-      el.style.stroke = "none";
-      el.style.strokeWidth = 1;});
-      selection=false;
-
-    }
-    
-    
-  }
-});
-
-
-
-
 //zoom
-
 document.addEventListener("click", (e) => {
   //const count = document.getElementsByClassName("selection").length;
   const count = svg.selectAll(".selection").size();
   const g = e.target.closest("circle.selection");
   if (!g) return;
+    step++
+    console.log("beginning")
+    console.log(history)
+    console.log(countHistory)
+    console.log(previusSelectionStart)
+    console.log(previusSelectionEnd)
     //making button for going back visible
     const button =document.querySelector(".backButton");
     button.style.visibility="visible";
@@ -213,8 +197,14 @@ document.addEventListener("click", (e) => {
   .duration(750)
   .style("opacity", 1)
   .on("end", () => screen.attr("id", "screen"));  
-    const clone = svg.node().cloneNode(true);
-    history.push(clone);
+    //const clone = svg.node().cloneNode(true);
+    history.push(n);
+    countHistory.push(count);
+    console.log("step",step)
+    console.log(history)
+    console.log(countHistory)
+    console.log(previusSelectionStart)
+    console.log(previusSelectionEnd)
 });
 
 //infobox
@@ -297,18 +287,56 @@ document.addEventListener("mouseout", (e) => {
 
 //go back button
 export function goBack(){
+  step--
+  console.log("step",step)
+  console.log("start")
+  
   previusSelectionEnd.pop()
   previusSelectionStart.pop()
-  const previous = history.pop();
-  console.log(screen)
-    if (previous) {
-      svg.node().replaceWith(previous.cloneNode(true));
-      svg = d3.select("svg"); 
-    }
-    if(history.length==1){
+  previusSelectionEnd.pop()
+  previusSelectionStart.pop()
+  history.pop()
+  countHistory.pop()
+  const n = history.pop()
+  const count = countHistory.pop()
+    //console.log(n)
+    //console.log(count)
+    //console.log(previusSelectionStart)
+    //console.log(previusSelectionEnd)
+    svg.select("#screen").remove()
+
+    const screen = svg.append("g")
+      .attr("id", "screen")
+    console.log("back")
+    if(step==0){
+      timeLine(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen);
+      drawData(startPoint,endPoint,timeLineHeight,timelineData,screen);
       const button =document.querySelector(".backButton");
       button.style.visibility="hidden";
+
     }
+    else{
+    if(n==0){
+      console.log("first")
+      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
+      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
+    }
+    else if(n==count-1){
+      console.log("last")
+      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
+      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,11,n,previusSelectionStart,previusSelectionEnd)
+    }
+    else{
+      console.log("between")
+      selectionTimeline(startPoint,endPoint,timeLineHeightStart,timeLineHeight,timelineData,screen,12,n,previusSelectionStart,previusSelectionEnd)
+      selectionDrawData(startPoint,endPoint,timeLineHeight,timelineData,screen,12,n,previusSelectionStart,previusSelectionEnd)
+    }
+    previusSelectionStart.push(selectionStart(timelineData,n,previusSelectionStart,previusSelectionEnd))
+    previusSelectionEnd.push(selectionEnd(timelineData,n,previusSelectionStart,previusSelectionEnd))
+    history.push(n);
+    countHistory.push(count);
+    }
+    
 }
 window.goBack=goBack
 

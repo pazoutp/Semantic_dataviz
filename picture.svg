@@ -1,7 +1,0 @@
-<svg width="500" height="500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-    <pattern id="pattern" width="10" height="100" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect x="2" width="2" height="100" fill="blue" />
-        <rect x="7" height="100" width="2" fill="red" />
-    </pattern>
-    <circle cx="100" cy="100" r="30" fill="url(#pattern)"/>
-</svg>

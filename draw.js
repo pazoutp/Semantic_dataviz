@@ -7,8 +7,9 @@ const map = {
   "JCT-VC":"url(#pattern)",
   "ICO/IEC MPEG":"blue",
   "TEST":"green",
-  "":"orange",
-
+  "on2/Google":"hotpink",
+  "AOMedia":"brown",
+  "SMPTE":"green"
 }
 
 function timeLine(startWidth,endWidth,startHeight,endHeight,data,svg){
@@ -343,9 +344,17 @@ var circle = svg.selectAll(".data-circle")
           return point;
         })
         .attr("cy", function(d){
+          if (Object.keys(d).includes("org")) {
+          let point =orgMap(data,endHeight)[d.org];
+          let segmentHeight = endHeight/typeCount(data)
+          return point-segmentHeight+30,(point - 30)
+          }
+          else{
           let point =typeMap(data,endHeight)[d.type];
           let segmentHeight = endHeight/typeCount(data)
           return getRandomInt(point-segmentHeight+30,(point - 30))
+          }
+          
         })
         .attr("rx", function(d){
           return (endPoint-startPoint)/2;

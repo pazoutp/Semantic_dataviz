@@ -27,7 +27,7 @@
       "start": 1988,
       "end": 1994,
       "org": "ITU-T",
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "description":""
     },
     {
       "@id": "/H_262",
@@ -36,7 +36,7 @@
       "start": 1995,
       "end": 2002,
       "org": "JCT-VC",
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "description":""
     },
     {
       "@id": "/H_263",
@@ -45,7 +45,7 @@
       "start": 1996,
       "end": 2003,
       "org": "ITU-T",
-      "description":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+      "description":""
     },
     {
       "@id": "/H_264",
@@ -90,6 +90,141 @@
       "start": 1999,
       "end": 2002,
       "org": "ICO/IEC MPEG",
+      "description":""
+    },
+    {
+      "@id": "/S",
+      "type":"video",
+      "name": "S",
+      "start": 1995,
+      "end": 1996,
+      "org": "on2/Google",
+      "description":""
+    },
+    {
+      "@id": "/RT",
+      "type":"video",
+      "name": "RT",
+      "start": 1996,
+      "end": 2000,
+      "org": "on2/Google",
+      "description":""
+    },
+    {
+      "@id": "/VP3",
+      "type":"video",
+      "name": "VP3",
+      "start": 2000,
+      "end": 2003,
+      "org": "on2/Google",
+      "description":""
+    },
+     {
+      "@id": "/VP4",
+      "type":"video",
+      "name": "VP4",
+      "start": 2001,
+      "end": 2002,
+      "org": "on2/Google",
+      "description":""
+    },
+    {
+      "@id": "/VP5",
+      "type":"video",
+      "name": "VP5",
+      "start": 2002,
+      "end": 2003,
+      "org": "on2/Google",
+      "description":""
+    },
+    {
+      "@id": "/VP6",
+      "type":"video",
+      "name": "VP6",
+      "start": 2003,
+      "end": 2005,
+      "org": "on2/Google",
+      "description":""
+    },
+    {
+      "@id": "/VP7",
+      "type":"video",
+      "name": "VP7",
+      "start": 2005,
+      "end": 2008,
+      "org": "on2/Google",
+      "description":""
+    },
+    {
+      "@id": "/VP8",
+      "type":"video",
+      "name": "VP8",
+      "start": 2008,
+      "end": 2013,
+      "org": "on2/Google",
+      "description":""
+    },
+    {
+      "@id": "/VP9",
+      "type":"video",
+      "name": "VP9",
+      "start": 2013,
+      "end": 2017,
+      "org": "on2/Google",
+      "description":""
+    },
+    {
+      "@id": "/AV1",
+      "type":"video",
+      "name": "AV1",
+      "start": 2018,
+      "end": 2026,
+      "org": "AOMedia",
+      "description":""
+    },
+    {
+      "@id": "/VC-1",
+      "type":"video",
+      "name": "VC-1",
+      "start": 2006,
+      "end": 2008,
+      "org": "SMPTE",
+      "description":""
+    },
+    {
+      "@id": "/VC-23",
+      "type":"video",
+      "name": "VC-2/VC-3",
+      "start": 2008,
+      "end": 2011,
+      "org": "SMPTE",
+      "description":""
+    },
+     {
+      "@id": "/VC-4",
+      "type":"video",
+      "name": "VC-4",
+      "start": 2011,
+      "end": 2015,
+      "org": "SMPTE",
+      "description":""
+    },
+     {
+      "@id": "/VC-5",
+      "type":"video",
+      "name": "VC-5",
+      "start": 2015,
+      "end": 2020,
+      "org": "SMPTE",
+      "description":""
+    },
+      {
+      "@id": "/VC-6",
+      "type":"video",
+      "name": "VC-6",
+      "start": 2020,
+      "end": 2026,
+      "org": "SMPTE",
       "description":""
     },
     {
