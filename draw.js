@@ -106,8 +106,9 @@ let pointCounter=0;
         .attr("cy", function(d){
           if (Object.keys(d).includes("org")) {
           let point =orgMap(data,endHeight)[d.org];
-          let segmentHeight = endHeight/typeCount(data)
-          return point-segmentHeight+30,(point - 30)
+          console.log("point",point)
+          //let segmentHeight = endHeight/typeCount(data)
+          return point
           }
           else{
           let point =typeMap(data,endHeight)[d.type];

@@ -361,9 +361,9 @@ function orgMap(data,timeLineHeight){
   let count=orgCount(data)
   let array=orgArray(data)
   let amountTypes=typeCount(data)
-  let segmentLength=(timeLineHeight/amountTypes)/count
-  for (let i=1;i<count+1;i++){
-    map[array[i-1]]=i*segmentLength;
+  let segmentLength=((timeLineHeight/amountTypes)-60)/(count-1)
+  for (let i=0;i<count;i++){
+    map[array[i]]=i*segmentLength +30;
   }
   return map
 }
